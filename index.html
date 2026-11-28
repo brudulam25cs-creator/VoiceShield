@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceShield AI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#060a08',sf:'#0c1410',cd:'#111e18',bd:'#1a3025',ac:'#00e89d',ad:'#00a06a',wn:'#ff6b35',dn:'#ff3547',in:'#00b8d4',mt:'#4a6b5a',fg:'#e0f0e8',fd:'#8aa898'},fontFamily:{dp:['"Space Grotesk"','sans-serif'],bd:['"DM Sans"','sans-serif']}}}}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#060a08;color:#e0f0e8;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#0c1410}::-webkit-scrollbar-thumb{background:#1a3025;border-radius:3px}
+.bl{position:fixed;border-radius:50%;filter:blur(120px);opacity:.12;pointer-events:none;z-index:0}
+.b1{width:500px;height:500px;background:#00e89d;top:-150px;left:-150px;animation:bl 20s ease-in-out infinite}
+.b2{width:400px;height:400px;background:#00b8d4;bottom:-150px;right:-150px;animation:bl 25s ease-in-out infinite reverse}
+@keyframes bl{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gl{0%,100%{box-shadow:0 0 20px rgba(0,232,157,.12)}50%{box-shadow:0 0 40px rgba(0,232,157,.25)}}
+@keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(255,53,71,.4)}50%{box-shadow:0 0 0 16px rgba(255,53,71,0)}}
+@keyframes sn{0%{top:-2px}100%{top:100%}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.af{animation:fu .4s ease both}.ag{animation:gl 3s ease-in-out infinite}.ar{animation:rp 1.5s ease-in-out infinite}.apl{animation:pulse 1s ease-in-out infinite}
+.pg{display:none}.pg.on{display:block;animation:fu .35s ease both}
+.cd{background:#111e18;border:1px solid #1a3025;border-radius:12px;padding:24px;transition:all .3s}
+.cd:hover{border-color:#00a06a;box-shadow:0 0 25px rgba(0,232,157,.04)}
+.cg{animation:gl 3s ease-in-out infinite}
+.bt{padding:10px 22px;border-radius:8px;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;transition:all .15s;border:none;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.bt:active{transform:scale(.97)}.bt:disabled{opacity:.3;cursor:not-allowed;transform:none!important}
+.bp{background:linear-gradient(135deg,#00e89d,#00a06a);color:#060a08}.bp:hover{box-shadow:0 4px 20px rgba(0,232,157,.3);transform:translateY(-1px)}
+.bs{background:transparent;border:1px solid #1a3025;color:#e0f0e8}.bs:hover{border-color:#00e89d;color:#00e89d}
+.bd{background:rgba(255,53,71,.12);color:#ff3547;border:1px solid rgba(255,53,71,.25)}.bd:hover{background:rgba(255,53,71,.22)}
+.bi{background:rgba(0,184,212,.12);color:#00b8d4;border:1px solid rgba(0,184,212,.25)}.bi:hover{background:rgba(0,184,212,.22)}
+.sm{padding:6px 14px;font-size:12px}
+.ip{width:100%;padding:12px 16px;background:#0c1410;border:1px solid #1a3025;border-radius:8px;color:#e0f0e8;font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s}
+.ip:focus{outline:none;border-color:#00e89d;box-shadow:0 0 0 3px rgba(0,232,157,.1)}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:8px;cursor:pointer;transition:all .2s;color:#8aa898;font-size:14px;font-weight:500}
+.nv:hover{background:rgba(0,232,157,.05);color:#e0f0e8}.nv.on{background:rgba(0,232,157,.1);color:#00e89d;border-left:3px solid #00e89d}.nv i{width:20px;text-align:center}
+.bg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.go{background:rgba(0,232,157,.12);color:#00e89d}.gw{background:rgba(255,107,53,.12);color:#ff6b35}.gr{background:rgba(255,53,71,.12);color:#ff3547}.gi{background:rgba(0,184,212,.12);color:#00b8d4}
+.ps{position:relative;padding-left:48px;padding-bottom:24px}.ps::before{content:'';position:absolute;left:18px;top:36px;bottom:0;width:2px;background:#1a3025}.ps:last-child::before{display:none}
+.pd{position:absolute;left:8px;top:4px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;border:2px solid #1a3025;background:#0c1410;color:#4a6b5a;transition:all .5s}
+.ps.pc .pd{border-color:#00e89d;background:#00e89d;color:#060a08}
+.ps.pw .pd{border-color:#ff6b35;background:#ff6b35;color:#060a08}
+.ps.pr .pd{border-color:#ff3547;background:#ff3547;color:#fff}
+.sb{height:10px;background:#1a3025;border-radius:5px;overflow:hidden}.sf{height:100%;border-radius:5px;transition:width 1.5s ease}
+.uz{border:2px dashed #1a3025;border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all .3s}.uz:hover,.uz.dv{border-color:#00e89d;background:rgba(0,232,157,.03)}
+.ci{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px}.cy{color:#00e89d}.cn{color:#4a6b5a}
+.to{position:fixed;top:20px;right:20px;z-index:9999;padding:14px 20px;border-radius:10px;font-size:13px;font-weight:500;animation:fu .3s ease;max-width:400px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.tok{background:#111e18;border:1px solid #00e89d;color:#00e89d}
+.ter{background:#111e18;border:1px solid #ff3547;color:#ff3547}
+.tin{background:#111e18;border:1px solid #00b8d4;color:#00b8d4}
+.tr:hover{background:rgba(0,232,157,.03)}
+.rl{color:#00e89d}.rm{color:#ff6b35}.rh{color:#ff3547}
+.so{position:absolute;inset:0;overflow:hidden;border-radius:12px;pointer-events:none}.so::after{content:'';position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e89d,transparent);animation:sn 2s linear infinite;opacity:.5}
+.mic-ok{color:#00e89d}.mic-no{color:#ff3547}.mic-wait{color:#ff6b35}
+@media(max-width:768px){.sidebar{transform:translateX(-100%);position:fixed!important;z-index:100}.sidebar.open{transform:translateX(0)}.main{margin-left:0!important}}
+</style>
+</head>
+<body class="min-h-screen">
+<div class="bl b1"></div><div class="bl b2"></div>
+<div id="toasts"></div>
+
+<!-- AUTH -->
+<div id="authPage" class="min-h-screen flex items-center justify-center relative z-10 px-4">
+<div class="w-full max-w-md">
+  <div class="text-center mb-8 af">
+    <div class="inline-flex items-center gap-3 mb-4">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-ac to-ad flex items-center justify-center"><i class="fas fa-shield-halved text-bg text-xl"></i></div>
+      <h1 class="text-3xl font-bold font-dp text-fg">VoiceShield <span class="text-ac">AI</span></h1>
+    </div>
+    <p class="text-fd text-sm">Advanced Voice Change Detection & Matching</p>
+  </div>
+  <div id="loginBox" class="cd af" style="animation-delay:.1s">
+    <h2 class="text-xl font-dp font-semibold mb-6">Sign In</h2>
+    <div class="space-y-4">
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Email</label><input type="email" id="liEmail" class="ip" value="demo@voiceshield.ai"></div>
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Password</label><input type="password" id="liPass" class="ip" value="demo1234"></div>
+      <button class="bt bp w-full justify-center" onclick="doLogin()"><i class="fas fa-arrow-right-to-bracket"></i> Sign In</button>
+    </div>
+    <div class="mt-5 text-center text-sm text-fd">No account? <a href="#" class="text-ac hover:underline" onclick="event.preventDefault();toggleAuth()">Create one</a></div>
+    <div class="mt-4 pt-4 border-t border-bd"><button class="bt bs w-full justify-center text-sm" onclick="doDemo()"><i class="fas fa-play-circle"></i> Enter Demo Mode</button></div>
+  </div>
+  <div id="signupBox" class="cd af" style="animation-delay:.1s;display:none">
+    <h2 class="text-xl font-dp font-semibold mb-6">Create Account</h2>
+    <div class="space-y-4">
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Full Name</label><input type="text" id="suName" class="ip" placeholder="Your name"></div>
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Email</label><input type="email" id="suEmail" class="ip" placeholder="you@example.com"></div>
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Password</label><input type="password" id="suPass" class="ip" placeholder="Min 8 characters"></div>
+      <div><label class="block text-xs text-fd mb-2 uppercase tracking-wider">Confirm</label><input type="password" id="suConf" class="ip" placeholder="Repeat password"></div>
+      <button class="bt bp w-full justify-center" onclick="doSignup()"><i class="fas fa-user-plus"></i> Create Account</button>
+    </div>
+    <div class="mt-5 text-center text-sm text-fd">Have an account? <a href="#" class="text-ac hover:underline" onclick="event.preventDefault();toggleAuth()">Sign in</a></div>
+  </div>
+</div>
+</div>
+
+<!-- APP -->
+<div id="appWrap" class="hidden min-h-screen relative z-10">
+<aside id="sidebar" class="sidebar fixed left-0 top-0 bottom-0 w-64 bg-sf border-r border-bd flex flex-col z-50 transition-transform duration-300">
+  <div class="p-5 border-b border-bd"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-gradient-to-br from-ac to-ad flex items-center justify-center"><i class="fas fa-shield-halved text-bg text-sm"></i></div><div><h2 class="font-dp font-bold text-sm text-fg">VoiceShield AI</h2><p class="text-[10px] text-fd" id="sideMode">FULL MODE</p></div></div></div>
+  <nav class="flex-1 p-3 space-y-1 overflow-y-auto" id="navList">
+    <div class="nv on" data-p="dashboard" onclick="goPage('dashboard')"><i class="fas fa-chart-line"></i><span>Dashboard</span></div>
+    <div class="nv" data-p="voiceChange" onclick="goPage('voiceChange')"><i class="fas fa-code-compare"></i><span>Voice Change Detection</span></div>
+    <div class="nv" data-p="modulator" onclick="goPage('modulator')"><i class="fas fa-sliders"></i><span>Live Voice Modulator</span></div>
+    <div class="nv" data-p="recording" onclick="goPage('recording')"><i class="fas fa-microphone"></i><span>Voice Recording</span></div>
+    <div class="nv" data-p="upload" onclick="goPage('upload')"><i class="fas fa-cloud-arrow-up"></i><span>Audio Upload</span></div>
+    <div class="nv" data-p="aiDetect" onclick="goPage('aiDetect')"><i class="fas fa-robot"></i><span>AI Voice Detection</span></div>
+    <div class="nv" data-p="history" onclick="goPage('history')"><i class="fas fa-clock-rotate-left"></i><span>History</span></div>
+    <div class="nv" data-p="reports" onclick="goPage('reports')"><i class="fas fa-file-lines"></i><span>Reports</span></div>
+  </nav>
+  <div class="p-4 border-t border-bd">
+    <div class="flex items-center gap-2 mb-3 px-1" id="micStatus"><i class="fas fa-microphone-slash text-mt text-xs"></i><span class="text-[10px] text-mt">Mic not requested</span></div>
+    <div class="flex items-center gap-3 mb-3"><div class="w-8 h-8 rounded-full bg-ac/20 flex items-center justify-center text-ac text-xs font-bold" id="avatar">DU</div><div class="flex-1 min-w-0"><p class="text-sm font-medium truncate" id="dispName">Demo</p><p class="text-[10px] text-fd truncate" id="dispEmail">demo@vs.ai</p></div></div>
+    <button class="bt bs sm w-full justify-center" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Sign Out</button>
+  </div>
+</aside>
+<header class="md:hidden fixed top-0 left-0 right-0 h-14 bg-sf/95 backdrop-blur border-b border-bd flex items-center px-4 z-40">
+  <button onclick="document.getElementById('sidebar').classList.toggle('open')" class="text-fd hover:text-ac"><i class="fas fa-bars text-lg"></i></button>
+  <div class="flex items-center gap-2 ml-3"><div class="w-7 h-7 rounded-md bg-gradient-to-br from-ac to-ad flex items-center justify-center"><i class="fas fa-shield-halved text-bg text-xs"></i></div><span class="font-dp font-bold text-sm">VoiceShield</span></div>
+</header>
+<main class="main md:ml-64 pt-16 md:pt-0 min-h-screen"><div class="p-4 md:p-8 max-w-7xl mx-auto">
+
+<!-- DASHBOARD -->
+<div id="pg_dashboard" class="pg on">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+    <div><h1 class="text-2xl md:text-3xl font-dp font-bold">Dashboard</h1><p class="text-fd text-sm mt-1">Voice analysis overview</p></div>
+    <div class="flex gap-2"><button class="bt bp" onclick="goPage('voiceChange')"><i class="fas fa-code-compare"></i> New Analysis</button><button class="bt bs" onclick="goPage('recording')"><i class="fas fa-microphone"></i> Record</button></div>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="cd"><div class="flex items-center justify-between mb-3"><span class="text-fd text-xs uppercase tracking-wider">Total Analyses</span><div class="w-8 h-8 rounded-lg bg-ac/10 flex items-center justify-center"><i class="fas fa-chart-bar text-ac text-sm"></i></div></div><p class="text-2xl font-dp font-bold" id="dTotal">0</p></div>
+    <div class="cd"><div class="flex items-center justify-between mb-3"><span class="text-fd text-xs uppercase tracking-wider">Changes Found</span><div class="w-8 h-8 rounded-lg bg-wn/10 flex items-center justify-center"><i class="fas fa-triangle-exclamation text-wn text-sm"></i></div></div><p class="text-2xl font-dp font-bold" id="dChanges">0</p></div>
+    <div class="cd"><div class="flex items-center justify-between mb-3"><span class="text-fd text-xs uppercase tracking-wider">AI Suspicion</span><div class="w-8 h-8 rounded-lg bg-dn/10 flex items-center justify-center"><i class="fas fa-robot text-dn text-sm"></i></div></div><p class="text-2xl font-dp font-bold" id="dAI">0</p></div>
+    <div class="cd"><div class="flex items-center justify-between mb-3"><span class="text-fd text-xs uppercase tracking-wider">Avg Similarity</span><div class="w-8 h-8 rounded-lg bg-in/10 flex items-center justify-center"><i class="fas fa-fingerprint text-in text-sm"></i></div></div><p class="text-2xl font-dp font-bold" id="dAvg">--</p></div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-1 space-y-4">
+      <h3 class="font-dp font-semibold text-sm text-fd uppercase tracking-wider">Quick Actions</h3>
+      <div class="cd cursor-pointer hover:border-ac/50" onclick="goPage('voiceChange')"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-ac/10 flex items-center justify-center"><i class="fas fa-code-compare text-ac"></i></div><div><p class="font-semibold text-sm">Voice Change Detection</p><p class="text-xs text-fd">Compare two voice samples</p></div></div></div>
+      <div class="cd cursor-pointer hover:border-in/50" onclick="goPage('aiDetect')"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-in/10 flex items-center justify-center"><i class="fas fa-robot text-in"></i></div><div><p class="font-semibold text-sm">AI Voice Detection</p><p class="text-xs text-fd">Detect synthetic speech</p></div></div></div>
+      <div class="cd cursor-pointer hover:border-wn/50" onclick="goPage('modulator')"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-wn/10 flex items-center justify-center"><i class="fas fa-sliders text-wn"></i></div><div><p class="font-semibold text-sm">Live Voice Modulator</p><p class="text-xs text-fd">Real-time voice effects</p></div></div></div>
+      <div class="cd cursor-pointer hover:border-ac/50" onclick="goPage('recording')"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-lg bg-ac/10 flex items-center justify-center"><i class="fas fa-microphone text-ac"></i></div><div><p class="font-semibold text-sm">Voice Recording</p><p class="text-xs text-fd">Record and download</p></div></div></div>
+    </div>
+    <div class="lg:col-span-2">
+      <h3 class="font-dp font-semibold text-sm text-fd uppercase tracking-wider mb-4">Recent Analyses</h3>
+      <div class="cd p-0 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="border-b border-bd text-left text-xs text-fd uppercase tracking-wider"><th class="p-4">Reference</th><th class="p-4">Test</th><th class="p-4">Change</th><th class="p-4">Similarity</th><th class="p-4">Risk</th></tr></thead><tbody id="dashRecent"><tr><td colspan="5" class="p-8 text-center text-fd">No analyses yet.</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE CHANGE DETECTION -->
+<div id="pg_voiceChange" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">Voice Change Detection</h1><p class="text-fd text-sm mt-1">Analyze voice modifications and compute similarity</p></div>
+  <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-2" id="vcSteps"></div>
+  <div id="vc1" class="vcs"></div>
+  <div id="vc2" class="vcs" style="display:none"></div>
+  <div id="vc3" class="vcs" style="display:none"></div>
+  <div id="vc4" class="vcs" style="display:none"></div>
+</div>
+
+<!-- MODULATOR -->
+<div id="pg_modulator" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">Live Voice Modulator</h1><p class="text-fd text-sm mt-1">Real-time voice effects via Web Audio API</p></div>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2">
+      <div class="cd mb-6"><canvas id="modCv" height="200" class="w-full rounded-lg bg-bg border border-bd mb-4"></canvas><div class="flex justify-center gap-3"><button class="bt bp" id="modBtn" onclick="toggleMod()"><i class="fas fa-microphone"></i> Start Modulation</button><button class="bt bs" onclick="resetMod()"><i class="fas fa-rotate-left"></i> Reset</button></div></div>
+      <div class="cd"><h3 class="font-dp font-semibold mb-4">Presets</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="presetBtns"></div></div>
+    </div>
+    <div class="space-y-4"><div class="cd"><h3 class="font-dp font-semibold mb-4">Controls</h3><div id="modSliders"></div></div>
+    <div class="cd bg-ac/5 border-ac/20"><div class="flex items-center gap-2 mb-2"><i class="fas fa-info-circle text-ac text-sm"></i><h4 class="font-semibold text-sm">How It Works</h4></div><p class="text-xs text-fd leading-relaxed">Web Audio API processes your microphone through filter, distortion, gain, and delay nodes in real-time.</p></div></div>
+  </div>
+</div>
+
+<!-- RECORDING -->
+<div id="pg_recording" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">Voice Recording</h1><p class="text-fd text-sm mt-1">Record, playback, and download voice samples</p></div>
+  <div class="max-w-2xl mx-auto">
+    <div class="cd mb-6"><canvas id="recCv" height="150" class="w-full rounded-lg bg-bg border border-bd mb-4"></canvas><div class="text-center"><p class="text-sm text-fd mb-4" id="recStatus">Ready to record</p><div class="flex justify-center gap-3 mb-4"><button class="bt bd" id="recBtn" onclick="toggleRec()"><i class="fas fa-circle"></i> Record</button><button class="bt bs" id="recPlay" onclick="playBuf(A.recBuf)" disabled><i class="fas fa-play"></i> Play</button><button class="bt bs" id="recDl" onclick="dlRec()" disabled><i class="fas fa-download"></i> Download</button></div><p class="text-xs text-mt" id="recTimer">00:00</p></div></div>
+    <div class="cd"><h3 class="font-dp font-semibold mb-4">Recording Info</h3><div class="grid grid-cols-2 gap-4 text-sm"><div><span class="text-fd">Sample Rate:</span> <span id="recSR">--</span></div><div><span class="text-fd">Channels:</span> <span id="recCh">--</span></div><div><span class="text-fd">Duration:</span> <span id="recDur">--</span></div><div><span class="text-fd">Format:</span> WebM</div></div></div>
+    <div class="mt-4 flex gap-2"><button class="bt bp sm" onclick="sendRec('ref')" id="recToRef" disabled><i class="fas fa-arrow-up"></i> Use as Reference</button><button class="bt bs sm" onclick="sendRec('test')" id="recToTest" disabled><i class="fas fa-arrow-up"></i> Use as Test Voice</button></div>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div id="pg_upload" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">Audio Upload</h1><p class="text-fd text-sm mt-1">Upload and preview audio files</p></div>
+  <div class="max-w-2xl mx-auto">
+    <div class="uz mb-6" id="upZone" ondragover="event.preventDefault();this.classList.add('dv')" ondragleave="this.classList.remove('dv')" ondrop="event.preventDefault();this.classList.remove('dv');handleUpDrop(event)"><i class="fas fa-cloud-arrow-up text-4xl text-fd mb-4"></i><p class="text-fd mb-2">Drop audio file here or click to browse</p><p class="text-mt text-xs mb-4">WAV, MP3, OGG, M4A — Max 50MB</p><label class="bt bp sm cursor-pointer"><i class="fas fa-folder-open"></i> Choose File<input type="file" accept="audio/*" class="hidden" onchange="handleUpFile(this.files[0])"></label></div>
+    <div id="upInfo" class="cd mb-6" style="display:none"><div class="flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-ac/10 flex items-center justify-center"><i class="fas fa-file-audio text-ac text-xl"></i></div><div class="flex-1 min-w-0"><p class="font-semibold text-sm truncate" id="upName">--</p><p class="text-xs text-fd" id="upDet">--</p></div><button class="bt bs sm" onclick="playBuf(A.upBuf)"><i class="fas fa-play"></i></button></div><canvas id="upCv" height="80" class="w-full rounded-lg bg-bg border border-bd mt-4"></canvas></div>
+    <div class="flex gap-2"><button class="bt bp sm" onclick="sendUp('ref')" id="upToRef" disabled><i class="fas fa-arrow-up"></i> Use as Reference</button><button class="bt bs sm" onclick="sendUp('test')" id="upToTest" disabled><i class="fas fa-arrow-up"></i> Use as Test Voice</button></div>
+  </div>
+</div>
+
+<!-- AI DETECTION -->
+<div id="pg_aiDetect" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">AI Voice Detection</h1><p class="text-fd text-sm mt-1">Standalone synthetic speech analysis</p></div>
+  <div class="max-w-2xl mx-auto">
+    <div class="uz mb-6" id="aiZone" ondragover="event.preventDefault();this.classList.add('dv')" ondragleave="this.classList.remove('dv')" ondrop="event.preventDefault();this.classList.remove('dv');handleAiDrop(event)"><i class="fas fa-robot text-4xl text-fd mb-4"></i><p class="text-fd mb-2">Upload audio to analyze for AI synthesis</p><label class="bt bp sm cursor-pointer"><i class="fas fa-folder-open"></i> Choose File<input type="file" accept="audio/*" class="hidden" onchange="handleAiFile(this.files[0])"></label></div>
+    <button class="bt bp w-full justify-center mb-6" id="aiBtn" disabled onclick="runAi()"><i class="fas fa-microscope"></i> Analyze for AI Indicators</button>
+    <div id="aiResults" style="display:none">
+      <div class="cd cg mb-4"><div class="grid sm:grid-cols-3 gap-4 text-center"><div><p class="text-xs text-fd uppercase tracking-wider mb-2">AI Probability</p><p class="text-3xl font-dp font-bold" id="aiProb">--</p></div><div><p class="text-xs text-fd uppercase tracking-wider mb-2">Classification</p><p class="text-lg font-dp font-semibold" id="aiClass">--</p></div><div><p class="text-xs text-fd uppercase tracking-wider mb-2">Confidence</p><p class="text-3xl font-dp font-bold text-in" id="aiConf">--</p></div></div></div>
+      <div class="cd mb-4"><h4 class="font-dp font-semibold text-sm mb-3">Signal Analysis Indicators</h4><div id="aiIndics"></div></div>
+      <div class="cd border-wn/20 bg-wn/5"><div class="flex items-start gap-3"><i class="fas fa-triangle-exclamation text-wn mt-0.5"></i><p class="text-xs text-fd leading-relaxed">This examines acoustic features associated with synthetic speech. Not a definitive determination. Professional forensic analysis recommended.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="pg_history" class="pg">
+  <div class="flex items-center justify-between mb-8"><div><h1 class="text-2xl md:text-3xl font-dp font-bold">Analysis History</h1><p class="text-fd text-sm mt-1">Stored locally in your browser</p></div><button class="bt bd sm" onclick="clearHist()"><i class="fas fa-trash"></i> Clear All</button></div>
+  <div class="cd p-0 overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="border-b border-bd text-left text-xs text-fd uppercase tracking-wider"><th class="p-4">Date</th><th class="p-4">Reference</th><th class="p-4">Test</th><th class="p-4">Change</th><th class="p-4">AI</th><th class="p-4">Similarity</th><th class="p-4">Risk</th><th class="p-4"></th></tr></thead><tbody id="histBody"><tr><td colspan="8" class="p-8 text-center text-fd">No history yet.</td></tr></tbody></table></div></div>
+</div>
+
+<!-- REPORTS -->
+<div id="pg_reports" class="pg">
+  <div class="mb-8"><h1 class="text-2xl md:text-3xl font-dp font-bold">Reports</h1><p class="text-fd text-sm mt-1">Visual analytics from your analyses</p></div>
+  <div class="grid lg:grid-cols-2 gap-6 mb-6"><div class="cd"><h3 class="font-dp font-semibold mb-4">Similarity Distribution</h3><canvas id="rpSim" height="250"></canvas></div><div class="cd"><h3 class="font-dp font-semibold mb-4">Risk Breakdown</h3><canvas id="rpRisk" height="250"></canvas></div></div>
+  <div class="grid lg:grid-cols-2 gap-6"><div class="cd"><h3 class="font-dp font-semibold mb-4">AI Probability Over Time</h3><canvas id="rpAi" height="250"></canvas></div><div class="cd"><h3 class="font-dp font-semibold mb-4">Change Types</h3><canvas id="rpChg" height="250"></canvas></div></div>
+</div>
+
+</div></main></div>
+
+<script>
+/* ================================================================
+   STATE
+   ================================================================ */
+var A = {
+  user: null, demo: false, page: 'dashboard',
+  refBuf: null, refBlob: null, refName: 'reference.wav',
+  testBuf: null, testBlob: null, testName: 'test.wav',
+  vcResult: null, vcStep: 1,
+  recBuf: null, recBlob: null, isRec: false, recChunks: [], recMR: null,
+  upBuf: null, upBlob: null, upName: '',
+  aiBuf: null,
+  hist: [], actx: null, charts: {},
+  modOn: false, modCtx: null, modStream: null, modNodes: null, modAnimId: null,
+  vcRecR: false, vcRecT: false, vcChunksR: [], vcChunksT: [], vcMR_R: null, vcMR_T: null,
+  micPermission: 'prompt', micStream: null
+};
+
+/* ================================================================
+   HELPERS
+   ================================================================ */
+function $(id) { return document.getElementById(id); }
+function wait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+
+function getCtx() {
+  if (!A.actx) A.actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (A.actx.state === 'suspended') A.actx.resume();
+  return A.actx;
+}
+
+function fileToBuf(file) {
+  return file.arrayBuffer().then(function(ab) { return getCtx().decodeAudioData(ab); });
+}
+
+function toast(msg, type) {
+  var d = document.createElement('div');
+  var cls = type === 'ok' ? 'tok' : type === 'err' ? 'ter' : 'tin';
+  var ico = type === 'ok' ? 'fa-check-circle' : type === 'err' ? 'fa-circle-xmark' : 'fa-info-circle';
+  d.className = 'to ' + cls;
+  d.innerHTML = '<i class="fas ' + ico + '"></i><span>' + msg + '</span>';
+  $('toasts').appendChild(d);
+  setTimeout(function() { d.style.opacity = '0'; d.style.transform = 'translateY(-10px)'; d.style.transition = 'all .3s'; setTimeout(function() { d.remove(); }, 300); }, 4000);
+}
+
+function drawWave(cv, buf, color) {
+  if (!buf || !cv) return;
+  color = color || '#00e89d';
+  var c = cv.getContext('2d');
+  var w = cv.width = cv.offsetWidth * 2;
+  var h = cv.height = parseInt(cv.getAttribute('height') || '100') * 2;
+  c.clearRect(0, 0, w, h);
+  var data = buf.getChannelData(0);
+  var step = Math.max(1, Math.ceil(data.length / w));
+  c.fillStyle = color;
+  for (var i = 0; i < w; i++) {
+    var mn = 1, mx = -1;
+    for (var j = 0; j < step; j++) {
+      var v = data[i * step + j] || 0;
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+    c.globalAlpha = 0.6;
+    var y1 = (1 + mx) * h / 2;
+    var y2 = (1 + mn) * h / 2;
+    c.fillRect(i, y1, 1, Math.max(1, y2 - y1));
+  }
+  c.globalAlpha = 1;
+}
+
+function playBuf(buf) {
+  if (!buf) return;
+  var ctx = getCtx();
+  var src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(ctx.destination);
+  src.start();
+}
+
+function drawIdle(cv, color) {
+  if (!cv) return;
+  var c = cv.getContext('2d');
+  var w = cv.width = cv.offsetWidth * 2;
+  var h = cv.height = parseInt(cv.getAttribute('height') || '100') * 2;
+  c.fillStyle = '#060a08';
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = '#1a3025';
+  c.lineWidth = 1;
+  c.beginPath();
+  c.moveTo(0, h / 2);
+  c.lineTo(w, h / 2);
+  c.stroke();
+  if (color && color !== '#1a3025') {
+    c.strokeStyle = color;
+    c.lineWidth = 1;
+    c.beginPath();
+    for (var i = 0; i < w; i++) {
+      var y = h / 2 + Math.sin(i * 0.02) * 3;
+      i === 0 ? c.moveTo(0, y) : c.lineTo(i, y);
+    }
+    c.stroke();
+  }
+}
+
+function animRecCanvas(cv, color, activeFn) {
+  var c = cv.getContext('2d');
+  var w = cv.width = cv.offsetWidth * 2;
+  var h = cv.height = parseInt(cv.getAttribute('height') || '100') * 2;
+  function frame() {
+    if (!activeFn()) return;
+    c.fillStyle = '#060a08';
+    c.fillRect(0, 0, w, h);
+    var t = Date.now() / 1000;
+    c.fillStyle = color;
+    for (var i = 0; i < w; i += 3) {
+      var v = (Math.sin(i * 0.05 + t * 8) * 0.3 + Math.sin(i * 0.12 + t * 5) * 0.2 + Math.random() * 0.15) * h * 0.38;
+      c.globalAlpha = 0.55;
+      c.fillRect(i, h / 2 - v, 2, v * 2);
+    }
+    c.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ================================================================
+   MICROPHONE PERMISSION — Pre-request on app enter
+   ================================================================ */
+function updateMicUI() {
+  var el = $('micStatus');
+  if (A.micPermission === 'granted') {
+    el.innerHTML = '<i class="fas fa-microphone mic-ok text-xs"></i><span class="text-[10px] mic-ok">Microphone ready</span>';
+  } else if (A.micPermission === 'denied') {
+    el.innerHTML = '<i class="fas fa-microphone-slash mic-no text-xs"></i><span class="text-[10px] mic-no">Mic blocked — check browser settings</span>';
+  } else {
+    el.innerHTML = '<i class="fas fa-microphone mic-wait text-xs apl"></i><span class="text-[10px] mic-wait apl">Requesting mic access...</span>';
+  }
+}
+
+async function ensureMic() {
+  if (A.micPermission === 'granted') return true;
+  if (A.micPermission === 'denied') {
+    toast('Microphone is blocked. Go to browser Settings > Site Settings > Microphone and allow access, then reload.', 'err');
+    return false;
+  }
+  updateMicUI();
+  try {
+    var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    /* Keep the stream alive for reuse */
+    stream.getTracks().forEach(function(t) { t.enabled = false; });
+    A.micStream = stream;
+    A.micPermission = 'granted';
+    updateMicUI();
+    toast('Microphone access granted — ready to record', 'ok');
+    return true;
+  } catch (e) {
+    A.micPermission = 'denied';
+    updateMicUI();
+    if (e.name === 'NotAllowedError') {
+      toast('Microphone permission was denied. Click the mic icon in your browser address bar to allow it, then reload the page.', 'err');
+    } else if (e.name === 'NotFoundError') {
+      toast('No microphone found. Please connect a microphone and try again.', 'err');
+    } else {
+      toast('Microphone error: ' + e.message, 'err');
+    }
+    return false;
+  }
+}
+
+/* Get a fresh mic stream (stops old tracks, gets new ones) */
+async function getMicStream() {
+  /* Release old stream */
+  if (A.micStream) {
+    A.micStream.getTracks().forEach(function(t) { t.stop(); });
+    A.micStream = null;
+  }
+  try {
+    var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    A.micStream = stream;
+    A.micPermission = 'granted';
+    updateMicUI();
+    return stream;
+  } catch (e) {
+    A.micPermission = 'denied';
+    updateMicUI();
+    toast('Could not access microphone: ' + e.message, 'err');
+    return null;
+  }
+}
+
+/* ================================================================
+   AUTH
+   ================================================================ */
+function toggleAuth() {
+  var l = $('loginBox'), s = $('signupBox');
+  l.style.display = l.style.display === 'none' ? 'block' : 'none';
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+}
+
+function doLogin() {
+  var e = $('liEmail').value.trim(), p = $('liPass').value;
+  if (!e || !p) { toast('Please fill in all fields', 'err'); return; }
+  A.user = { name: e.split('@')[0], email: e };
+  A.demo = false;
+  loadHist();
+  enterApp();
+  toast('Signed in successfully', 'ok');
+}
+
+function doSignup() {
+  var n = $('suName').value.trim(), e = $('suEmail').value.trim(), p = $('suPass').value, c = $('suConf').value;
+  if (!n || !e || !p || !c) { toast('Please fill in all fields', 'err'); return; }
+  if (p.length < 8) { toast('Password must be at least 8 characters', 'err'); return; }
+  if (p !== c) { toast('Passwords do not match', 'err'); return; }
+  A.user = { name: n, email: e };
+  A.demo = false;
+  loadHist();
+  enterApp();
+  toast('Account created', 'ok');
+}
+
+function doDemo() {
+  A.user = { name: 'Demo User', email: 'demo@voiceshield.ai' };
+  A.demo = true;
+  loadHist();
+  enterApp();
+  toast('Demo mode activated', 'in');
+}
+
+function doLogout() {
+  stopAll();
+  if (A.micStream) { A.micStream.getTracks().forEach(function(t) { t.stop(); }); A.micStream = null; }
+  A.micPermission = 'prompt';
+  A.user = null;
+  $('authPage').style.display = '';
+  $('appWrap').classList.add('hidden');
+}
+
+function enterApp() {
+  $('authPage').style.display = 'none';
+  $('appWrap').classList.remove('hidden');
+  $('dispName').textContent = A.user.name;
+  $('dispEmail').textContent = A.user.email;
+  $('avatar').textContent = A.user.name.split(' ').map(function(w) { return w[0]; }).join('').toUpperCase().slice(0, 2);
+  $('sideMode').textContent = A.demo ? 'DEMO MODE' : 'FULL MODE';
+  refreshDash();
+  buildVCSteps();
+  buildModUI();
+  goPage('dashboard');
+  /* Pre-request microphone in background */
+  ensureMic();
+}
+
+/* ================================================================
+   NAVIGATION
+   ================================================================ */
+function goPage(p) {
+  A.page = p;
+  document.querySelectorAll('.pg').forEach(function(x) { x.classList.remove('on'); });
+  var el = $('pg_' + p);
+  if (el) el.classList.add('on');
+  document.querySelectorAll('#navList .nv').forEach(function(n) { n.classList.toggle('on', n.dataset.p === p); });
+  $('sidebar').classList.remove('open');
+  if (p === 'reports') buildReports();
+  if (p === 'history') renderHist();
+  if (p === 'modulator') drawIdle($('modCv'), '#1a3025');
+  if (p === 'recording') drawIdle($('recCv'), '#1a3025');
+  if (p === 'voiceChange') renderVCStep();
+}
+
+/* ================================================================
+   VOICE CHANGE DETECTION
+   ================================================================ */
+function buildVCSteps() {
+  var labels = ['Reference', 'Test Voice', 'Analysis', 'Results'];
+  var h = '';
+  for (var i = 0; i < labels.length; i++) {
+    var n = i + 1;
+    h += '<div class="flex items-center gap-2 px-3 py-2 rounded-lg border border-bd text-fd text-xs font-semibold whitespace-nowrap" data-vs="' + n + '"><span class="w-5 h-5 rounded-full bg-bd text-fd flex items-center justify-center text-[10px] font-bold vsn">' + n + '</span> ' + labels[i] + '</div>';
+    if (i < 3) h += '<i class="fas fa-chevron-right text-bd text-xs"></i>';
+  }
+  $('vcSteps').innerHTML = h;
+  renderVCStep();
+}
+
+function updateVCStepIndicators() {
+  document.querySelectorAll('[data-vs]').forEach(function(s) {
+    var n = parseInt(s.dataset.vs);
+    var sp = s.querySelector('.vsn');
+    if (n === A.vcStep) {
+      s.className = 'flex items-center gap-2 px-3 py-2 rounded-lg bg-ac/10 border border-ac/30 text-ac text-xs font-semibold whitespace-nowrap';
+      sp.className = 'w-5 h-5 rounded-full bg-ac text-bg flex items-center justify-center text-[10px] font-bold vsn';
+    } else if (n < A.vcStep) {
+      s.className = 'flex items-center gap-2 px-3 py-2 rounded-lg bg-ac/5 border border-ac/20 text-ad text-xs font-semibold whitespace-nowrap';
+      sp.className = 'w-5 h-5 rounded-full bg-ad text-bg flex items-center justify-center text-[10px] font-bold vsn';
+    } else {
+      s.className = 'flex items-center gap-2 px-3 py-2 rounded-lg border border-bd text-fd text-xs font-semibold whitespace-nowrap';
+      sp.className = 'w-5 h-5 rounded-full bg-bd text-fd flex items-center justify-center text-[10px] font-bold vsn';
+    }
+  });
+}
+
+function renderVCStep() {
+  var steps = ['vc1', 'vc2', 'vc3', 'vc4'];
+  for (var i = 0; i < steps.length; i++) {
+    $(steps[i]).style.display = (i + 1 === A.vcStep) ? '' : 'none';
+  }
+  updateVCStepIndicators();
+  if (A.vcStep === 1) renderVC1();
+  else if (A.vcStep === 2) renderVC2();
+  else if (A.vcStep === 3) runVCAnalysis();
+  else if (A.vcStep === 4) renderVC4();
+}
+
+function vcGo(step) { A.vcStep = step; renderVCStep(); }
+
+/* VC audio input template — BOTH upload + record */
+function vcAudioPanel(which) {
+  var prefix = which === 'ref' ? 'vcRef' : 'vcTest';
+  var color = which === 'ref' ? '#00e89d' : '#00b8d4';
+  var label = which === 'ref' ? 'Reference' : 'Test';
+  return '<div class="cd mb-4"><h3 class="font-dp font-semibold mb-3"><i class="fas fa-cloud-arrow-up text-' + (which === 'ref' ? 'ac' : 'in') + ' mr-2"></i>Upload ' + label + ' Voice</h3>' +
+    '<div class="uz" ondragover="event.preventDefault();this.classList.add(\'dv\')" ondragleave="this.classList.remove(\'dv\')" ondrop="event.preventDefault();this.classList.remove(\'dv\');vcFileDrop(\'' + which + '\',event)">' +
+    '<i class="fas fa-file-audio text-2xl text-fd mb-2"></i><p class="text-fd text-sm mb-2">Drag & drop or click to browse</p><p class="text-mt text-xs mb-3">WAV, MP3, OGG, M4A</p>' +
+    '<label class="bt bs sm cursor-pointer"><i class="fas fa-folder-open"></i> Browse<input type="file" accept="audio/*" class="hidden" onchange="vcFilePick(\'' + which + '\',this.files[0])"></label></div></div>' +
+    '<div class="cd"><h3 class="font-dp font-semibold mb-3"><i class="fas fa-microphone text-' + (which === 'ref' ? 'ac' : 'in') + ' mr-2"></i>Record ' + label + ' Voice</h3>' +
+    '<canvas id="' + prefix + 'Cv" height="100" class="w-full rounded-lg bg-bg border border-bd mb-3"></canvas>' +
+    '<p class="text-xs text-fd mb-3 text-center" id="' + prefix + 'St">Click Record to start</p>' +
+    '<div class="flex justify-center gap-3 mb-3"><button class="bt bd" id="' + prefix + 'RecBtn" onclick="vcToggleRec(\'' + which + '\')"><i class="fas fa-circle"></i> Record</button><button class="bt bs" id="' + prefix + 'PlayBtn" onclick="playBuf(A.' + (which === 'ref' ? 'refBuf' : 'testBuf') + ')" disabled><i class="fas fa-play"></i> Play</button></div>' +
+    '<p class="text-xs text-mt text-center" id="' + prefix + 'Dur">Duration: --</p></div>';
+}
+
+function renderVC1() {
+  $('vc1').innerHTML = '<div class="grid md:grid-cols-2 gap-6">' + vcAudioPanel('ref') + '</div>' +
+    '<div class="mt-6 flex justify-end"><button class="bt bp" id="vcRefNext" disabled onclick="vcGo(2)"><span>Continue to Test Voice</span> <i class="fas fa-arrow-right"></i></button></div>';
+  setTimeout(function() { drawIdle($('vcRefCv'), '#1a3025'); }, 50);
+}
+
+function renderVC2() {
+  var refInfo = A.refBuf ? A.refName + ' (' + A.refBuf.duration.toFixed(1) + 's)' : '--';
+  $('vc2').innerHTML = '<div class="grid md:grid-cols-2 gap-6">' + vcAudioPanel('test') + '</div>' +
+    '<div class="cd mt-6 flex items-center gap-4 bg-ac/5 border-ac/20"><div class="w-10 h-10 rounded-lg bg-ac/20 flex items-center justify-center"><i class="fas fa-check text-ac"></i></div><div class="flex-1"><p class="text-sm font-semibold">Reference voice loaded</p><p class="text-xs text-fd">' + refInfo + '</p></div><button class="bt bs sm" onclick="vcGo(1)"><i class="fas fa-pen"></i> Change</button></div>' +
+    '<div class="mt-6 flex justify-between"><button class="bt bs" onclick="vcGo(1)"><i class="fas fa-arrow-left"></i> Back</button><button class="bt bp" id="vcTestNext" disabled onclick="vcGo(3)"><span>Run Analysis</span> <i class="fas fa-microscope"></i></button></div>';
+  setTimeout(function() { drawIdle($('vcTestCv'), '#1a3025'); }, 50);
+}
+
+/* VC file handling */
+function vcFileDrop(which, e) { if (e.dataTransfer.files[0]) vcFilePick(which, e.dataTransfer.files[0]); }
+function vcFilePick(which, file) {
+  if (!file) return;
+  fileToBuf(file).then(function(buf) {
+    var prefix = which === 'ref' ? 'vcRef' : 'vcTest';
+    var color = which === 'ref' ? '#00e89d' : '#00b8d4';
+    if (which === 'ref') { A.refBuf = buf; A.refBlob = file; A.refName = file.name; }
+    else { A.testBuf = buf; A.testBlob = file; A.testName = file.name; }
+    drawWave($(prefix + 'Cv'), buf, color);
+    $(prefix + 'Dur').textContent = 'Duration: ' + buf.duration.toFixed(2) + 's';
+    $(prefix + 'PlayBtn').disabled = false;
+    $(prefix + 'St').textContent = 'Loaded: ' + file.name;
+    if (which === 'ref') $('vcRefNext').disabled = false;
+    else $('vcTestNext').disabled = false;
+    toast((which === 'ref' ? 'Reference' : 'Test') + ' voice loaded', 'ok');
+  }).catch(function() { toast('Failed to decode audio file', 'err'); });
+}
+
+/* VC recording — uses getMicStream() which handles permissions */
+function vcToggleRec(which) {
+  var isRef = which === 'ref';
+  var isActive = isRef ? A.vcRecR : A.vcRecT;
+  var prefix = isRef ? 'vcRef' : 'vcTest';
+  var color = isRef ? '#00e89d' : '#00b8d4';
+
+  if (isActive) {
+    if (isRef) { A.vcRecR = false; if (A.vcMR_R) A.vcMR_R.stop(); }
+    else { A.vcRecT = false; if (A.vcMR_T) A.vcMR_T.stop(); }
+    $(prefix + 'RecBtn').innerHTML = '<i class="fas fa-circle"></i> Record';
+    $(prefix + 'RecBtn').classList.remove('ar');
+    $(prefix + 'St').textContent = 'Processing...';
+    return;
+  }
+
+  /* Request mic if needed */
+  getMicStream().then(function(stream) {
+    if (!stream) return;
+    var chunks = isRef ? A.vcChunksR : A.vcChunksT;
+    chunks.length = 0;
+    var mr = new MediaRecorder(stream);
+    if (isRef) A.vcMR_R = mr; else A.vcMR_T = mr;
+    mr.ondataavailable = function(e) { if (e.data.size > 0) chunks.push(e.data); };
+    mr.onstop = function() {
+      var blob = new Blob(chunks, { type: 'audio/webm' });
+      fileToBuf(blob).then(function(buf) {
+        if (isRef) { A.refBuf = buf; A.refBlob = blob; A.refName = 'ref_recording.webm'; }
+        else { A.testBuf = buf; A.testBlob = blob; A.testName = 'test_recording.webm'; }
+        drawWave($(prefix + 'Cv'), buf, color);
+        $(prefix + 'Dur').textContent = 'Duration: ' + buf.duration.toFixed(2) + 's';
+        $(prefix + 'PlayBtn').disabled = false;
+        if (isRef) $('vcRefNext').disabled = false;
+        else $('vcTestNext').disabled = false;
+        $(prefix + 'St').textContent = 'Recording saved';
+        toast((isRef ? 'Reference' : 'Test') + ' recorded', 'ok');
+      }).catch(function() { $(prefix + 'St').textContent = 'Error processing'; });
+    };
+    mr.start();
+    if (isRef) A.vcRecR = true; else A.vcRecT = true;
+    $(prefix + 'RecBtn').innerHTML = '<i class="fas fa-stop"></i> Stop';
+    $(prefix + 'RecBtn').classList.add('ar');
+    $(prefix + 'St').textContent = 'Recording...';
+    animRecCanvas($(prefix + 'Cv'), color, function() { return isRef ? A.vcRecR : A.vcRecT; });
+  });
+}
+
+/* ================================================================
+   FEATURE EXTRACTION
+   ================================================================ */
+function extractFeatures(buf) {
+  var d = buf.getChannelData(0), sr = buf.sampleRate, dur = buf.duration;
+  var sq = 0; for (var i = 0; i < d.length; i++) sq += d[i] * d[i];
+  var rms = Math.sqrt(sq / d.length);
+  var zcr = 0; for (var i2 = 1; i2 < d.length; i2++) { if ((d[i2] >= 0 && d[i2-1] < 0) || (d[i2] < 0 && d[i2-1] >= 0)) zcr++; }
+  zcr /= d.length;
+  var fS = 2048, hF = fS / 2, nF = Math.max(1, Math.floor(d.length / fS));
+  var tCen = 0, tBw = 0, tRoll = 0, tFlux = 0, tFlat = 0, prevMag = null;
+  for (var f = 0; f < nF; f++) {
+    var off = f * fS, mag = new Float64Array(hF);
+    for (var k = 0; k < hF; k++) {
+      var re = 0, im = 0, step = Math.max(1, Math.floor(hF / 256));
+      for (var n = 0; n < hF; n += step) { var a = -2 * Math.PI * k * n / hF; re += (d[off+n]||0)*Math.cos(a); im += (d[off+n]||0)*Math.sin(a); }
+      mag[k] = Math.sqrt(re*re+im*im)*step;
+    }
+    var mSum=0,wSum=0; for(var i3=0;i3<hF;i3++){mSum+=mag[i3];wSum+=mag[i3]*i3*sr/fS;} var cen=mSum>0?wSum/mSum:0; tCen+=cen;
+    var bSum=0; for(var i4=0;i4<hF;i4++)bSum+=mag[i4]*Math.pow(i4*sr/fS-cen,2); tBw+=mSum>0?Math.sqrt(bSum/mSum):0;
+    var cSum=0,rIdx=0; for(var i5=0;i5<hF;i5++){cSum+=mag[i5];if(cSum>=0.85*mSum){rIdx=i5;break;}} tRoll+=rIdx*sr/fS;
+    if(prevMag){var fl=0;for(var i6=0;i6<hF;i6++)fl+=Math.pow(mag[i6]-prevMag[i6],2);tFlux+=Math.sqrt(fl);} prevMag=mag;
+    var lSum=0,cnt=0; for(var i7=1;i7<hF;i7++){if(mag[i7]>1e-10){lSum+=Math.log(mag[i7]);cnt++;}} tFlat+=cnt>0?(Math.exp(lSum/cnt)/(mSum/hF)):0;
+  }
+  var nn=Math.max(1,nF), sc=tCen/nn, sb=tBw/nn, sr2=tRoll/nn, sf=tFlux/Math.max(1,nn-1), sfl=tFlat/nn;
+  var minP=Math.floor(sr/500),maxP=Math.floor(sr/50),half=Math.floor(d.length/2),start=Math.floor(half*0.3),segL=Math.min(half,maxP*2);
+  var bestC=-Infinity,bestL=minP;
+  for(var l=minP;l<=Math.min(maxP,segL/2);l++){var c=0;for(var i8=0;i8<segL-l;i8++)c+=(d[start+i8]||0)*(d[start+i8+l]||0);c/=(segL-l);if(c>bestC){bestC=c;bestL=l;}}
+  var pitch=sr/Math.max(1,bestL);
+  var raw=[rms,zcr,sc/10000,sb/5000,sr2/10000,sf/1000,sfl,pitch/400,Math.log1p(rms*100),Math.log1p(zcr*1000),Math.log1p(sc),Math.log1p(sb),Math.log1p(sr2),Math.log1p(sf),Math.log1p(sfl*10),Math.log1p(pitch),rms*zcr*100,sc*sb/1e8,sr2*sf/1e7,sfl*pitch/400,rms/(zcr+0.001),sc/(sb+1),sr2/(sf+0.001),sfl/(pitch/400+0.001),dur/10,sr/48000,rms*sc/1e6,zcr*sb/1e4,Math.sin(pitch*0.1),Math.cos(sc*0.0001),Math.tanh(rms*10),Math.tanh(zcr*10)];
+  var mx=Math.max.apply(null,raw.map(Math.abs).concat([0.001]));
+  return{rms:rms,zcr:zcr,spectralCentroid:sc,spectralBandwidth:sb,spectralRolloff:sr2,spectralFlux:sf,spectralFlatness:sfl,pitch:pitch,sampleRate:sr,duration:dur,embedding:raw.map(function(v){return v/mx;}),numFrames:nn};
+}
+
+function cosSim(a,b){var d=0,ma=0,mb=0;for(var i=0;i<a.length;i++){d+=a[i]*b[i];ma+=a[i]*a[i];mb+=b[i]*b[i];}ma=Math.sqrt(ma);mb=Math.sqrt(mb);return(ma<1e-10||mb<1e-10)?0:d/(ma*mb);}
+
+/* ================================================================
+   ANALYSIS ENGINE
+   ================================================================ */
+function analyzeVC(rf,tf){
+  var R={changeDetected:false,changeTypes:[],aiProbability:0,aiIndicators:{},similarityScore:0,similarityCategory:'',confidence:0,riskLevel:'',interpretation:'',metrics:{},changeTypeDetails:{}};
+  var pD=Math.abs(rf.pitch-tf.pitch),pR=rf.pitch>0?pD/rf.pitch:0;
+  var zD=Math.abs(rf.zcr-tf.zcr),zR=rf.zcr>0?zD/rf.zcr:0;
+  var cD=Math.abs(rf.spectralCentroid-tf.spectralCentroid),cR=rf.spectralCentroid>0?cD/rf.spectralCentroid:0;
+  var bD=Math.abs(rf.spectralBandwidth-tf.spectralBandwidth),bR=rf.spectralBandwidth>0?bD/rf.spectralBandwidth:0;
+  var rD=Math.abs(rf.spectralRolloff-tf.spectralRolloff),rR=rf.spectralRolloff>0?rD/rf.spectralRolloff:0;
+  var fD=Math.abs(rf.spectralFlux-tf.spectralFlux),fR=rf.spectralFlux>0?fD/rf.spectralFlux:0;
+  var flD=Math.abs(rf.spectralFlatness-tf.spectralFlatness),flR=rf.spectralFlatness>0?flD/rf.spectralFlatness:0;
+  var rmD=Math.abs(rf.rms-tf.rms),rmR=rf.rms>0?rmD/rf.rms:0;
+  R.metrics={pitchDiff:pD.toFixed(1)+' Hz',pitchPct:(pR*100).toFixed(1)+'%',zcrDiff:zD.toFixed(4),zcrPct:(zR*100).toFixed(1)+'%',centroidDiff:cD.toFixed(0)+' Hz',centroidPct:(cR*100).toFixed(1)+'%',bwDiff:bD.toFixed(0)+' Hz',bwPct:(bR*100).toFixed(1)+'%',rolloffDiff:rD.toFixed(0)+' Hz',rolloffPct:(rR*100).toFixed(1)+'%',fluxDiff:fD.toFixed(2),fluxPct:(fR*100).toFixed(1)+'%',flatDiff:flD.toFixed(4),flatPct:(flR*100).toFixed(1)+'%',rmsDiff:rmD.toFixed(4),rmsPct:(rmR*100).toFixed(1)+'%'};
+  var cs={p:pR,z:zR,c:cR,b:bR,r:rR,f:fR,fl:flR,rm:rmR};
+  var wt={p:0.2,z:0.08,c:0.18,b:0.12,r:0.1,f:0.15,fl:0.1,rm:0.07};
+  var ws=0;for(var k in wt)ws+=Math.min(cs[k],2)*wt[k];
+  R.changeDetected=ws>0.15;
+  var cts=[],ctd={};
+  if(pR>0.1){cts.push('PITCH MODIFICATION');ctd['Pitch Modification']={detail:'Pitch shifted by '+pD.toFixed(1)+' Hz ('+(pR*100).toFixed(1)+'%)'};}
+  if(cR>0.15||bR>0.15){cts.push('SPECTRAL MODIFICATION');ctd['Spectral Modification']={detail:'Centroid '+(cR*100).toFixed(1)+'%, BW '+(bR*100).toFixed(1)+'%'};}
+  if(rR>0.12){cts.push('FORMANT MODIFICATION');ctd['Formant Modification']={detail:'Rolloff shifted '+(rR*100).toFixed(1)+'%'};}
+  if(flR>0.2){cts.push('TIMBRE MODIFICATION');ctd['Timbre Modification']={detail:'Flatness changed '+(flR*100).toFixed(1)+'%'};}
+  if(fR>0.25){cts.push('VOICE EFFECT / MODULATION');ctd['Voice Effect']={detail:'Flux elevated '+(fR*100).toFixed(1)+'%'};}
+  if(R.changeDetected&&cts.length===0){cts.push('UNKNOWN MODIFICATION');ctd['Unknown']={detail:'Subtle multi-feature changes'};}
+  R.changeTypes=cts;R.changeTypeDetails=ctd;
+  var ai={flat:tf.spectralFlatness<0.01?0.7:tf.spectralFlatness<0.03?0.4:0.1,flux:tf.spectralFlux<5?0.6:tf.spectralFlux<15?0.3:0.1,zcr:tf.zcr<0.02?0.5:tf.zcr<0.05?0.25:0.1,clean:tf.rms>0&&tf.rms<0.01?0.3:0.05,cent:(tf.spectralCentroid<500||tf.spectralCentroid>6000)?0.3:0.05};
+  var aw={flat:0.25,flux:0.3,zcr:0.15,clean:0.15,cent:0.15};
+  var ap=0;for(var ak in aw)ap+=ai[ak]*aw[ak];
+  R.aiProbability=Math.min(0.95,Math.max(0.02,ap));
+  R.aiIndicators={'Spectral flatness anomaly':ai.flat>0.3,'Low spectral flux (smoothness)':ai.flux>0.3,'Unusual ZCR pattern':ai.zcr>0.3,'Abnormal signal cleanliness':ai.clean>0.2,'Spectral centroid range anomaly':ai.cent>0.2};
+  var raw=cosSim(rf.embedding,tf.embedding);
+  var cal=0;if(raw<0.3)cal=raw*30;else if(raw<0.7)cal=9+(raw-0.3)*102.5;else if(raw<0.95)cal=50+(raw-0.7)*180;else cal=95+(raw-0.95)*100;
+  R.similarityScore=Math.round(Math.min(100,Math.max(0,cal)));
+  R.similarityCategory=R.similarityScore>=80?'HIGH':R.similarityScore>=55?'MODERATE':R.similarityScore>=30?'LOW':'VERY LOW';
+  R.confidence=Math.min(95,Math.max(30,50+Math.min(rf.duration,tf.duration)*5));
+  if(R.similarityScore<30)R.riskLevel='HIGH';else if(R.aiProbability>0.5&&R.changeDetected)R.riskLevel='HIGH';else if(R.changeDetected&&R.similarityScore<55)R.riskLevel='MEDIUM';else if(R.aiProbability>0.4)R.riskLevel='MEDIUM';else if(R.changeDetected)R.riskLevel='LOW';else R.riskLevel='LOW';
+  var p=[];
+  if(!R.changeDetected)p.push('No significant voice changes were detected between the reference and test samples.');
+  else{p.push('Measurable voice changes were detected between the reference and test samples.');if(cts.length)p.push('Detected modifications include: '+cts.join(', ')+'.');}
+  if(R.aiProbability>0.5)p.push('The test sample exhibits elevated indicators associated with synthetic speech (AI probability: '+(R.aiProbability*100).toFixed(0)+'%).');
+  else if(R.aiProbability>0.3)p.push('Minor synthetic speech indicators observed (AI probability: '+(R.aiProbability*100).toFixed(0)+'%).');
+  else p.push('AI/synthetic indicators are low (AI probability: '+(R.aiProbability*100).toFixed(0)+'%).');
+  if(R.similarityScore>=80&&R.aiProbability>0.5)p.push('The test sample shows high similarity to the reference voice while also exhibiting indicators associated with synthetic speech. This combination warrants careful review.');
+  else if(R.similarityScore>=80)p.push('Voice characteristics remain highly similar to the reference sample.');
+  else if(R.similarityScore>=55)p.push('Moderate similarity to the reference voice was found.');
+  else p.push('The test voice shows low similarity to the reference, suggesting it may be a different speaker or heavily modified.');
+  R.interpretation=p.join(' ');
+  return R;
+}
+
+/* ================================================================
+   RUN VC ANALYSIS
+   ================================================================ */
+async function runVCAnalysis(){
+  var steps=['Extracting reference voice features...','Extracting test voice features...','Detecting voice changes...','Classifying change types...','Analyzing AI/synthetic indicators...','Computing voice similarity...','Generating final assessment...'];
+  var html='<div class="cd cg text-center py-16"><div class="so"></div><div class="relative z-10"><div class="w-20 h-20 rounded-full border-4 border-ac/30 border-t-ac animate-spin mx-auto mb-6"></div><h2 class="text-xl font-dp font-bold mb-2">Analyzing Voices</h2><p class="text-fd text-sm mb-8" id="vcStatus">'+steps[0]+'</p><div class="max-w-md mx-auto space-y-3 text-left">';
+  for(var i=0;i<steps.length;i++)html+='<div class="flex items-center gap-3 text-sm" id="vcA'+i+'"><div class="w-5 h-5 rounded-full border border-bd flex items-center justify-center"><i class="fas fa-circle text-[6px] text-mt"></i></div><span class="text-fd">'+steps[i]+'</span></div>';
+  html+='</div></div></div>';
+  $('vc3').innerHTML=html;
+  for(var j=0;j<steps.length;j++){
+    $('vcStatus').textContent=steps[j];
+    await wait(500+Math.random()*400);
+    var el=$('vcA'+j);el.querySelector('div').className='w-5 h-5 rounded-full bg-ac text-bg flex items-center justify-center';el.querySelector('div').innerHTML='<i class="fas fa-check text-[10px]"></i>';el.querySelector('span').className='text-ac';
+  }
+  var rf=extractFeatures(A.refBuf),tf=extractFeatures(A.testBuf);
+  A.vcResult=analyzeVC(rf,tf);
+  A.vcResult.refF=rf;A.vcResult.testF=tf;A.vcResult.refFN=A.refName;A.vcResult.testFN=A.testName;
+  A.vcResult.modelName='VoiceShield Feature Embedding v1.0';A.vcResult.modelVersion='1.0.0';A.vcResult.createdAt=new Date().toISOString();
+  $('vcStatus').textContent='Analysis complete';
+  await wait(400);vcGo(4);
+}
+
+/* ================================================================
+   RENDER VC RESULTS + DOWNLOAD REPORT
+   ================================================================ */
+function renderVC4(){
+  var r=A.vcResult;if(!r)return;
+  var cc=r.changeDetected?'wn':'ac',ac=r.aiProbability>0.5?'dn':r.aiProbability>0.3?'wn':'ac';
+  var sc=r.similarityScore>=80?'ac':r.similarityScore>=55?'wn':'dn';
+  var rc=r.riskLevel==='HIGH'?'dn':r.riskLevel==='MEDIUM'?'wn':'ac';
+  var h='<div class="cd cg mb-6"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-xl bg-ac/20 flex items-center justify-center"><i class="fas fa-shield-halved text-ac"></i></div><h2 class="text-xl font-dp font-bold">Voice Integrity Analysis</h2></div>';
+  h+='<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">';
+  h+='<div class="text-center p-4 rounded-lg bg-'+cc+'/5 border border-'+cc+'/20"><p class="text-xs text-fd uppercase tracking-wider mb-2">Voice Change</p><p class="text-lg font-dp font-bold text-'+cc+'">'+(r.changeDetected?'DETECTED':'NONE')+'</p>'+(r.changeDetected?'<p class="text-[10px] text-fd mt-1">'+r.changeTypes.slice(0,2).join(' + ')+'</p>':'')+'</div>';
+  h+='<div class="text-center p-4 rounded-lg bg-'+ac+'/5 border border-'+ac+'/20"><p class="text-xs text-fd uppercase tracking-wider mb-2">AI Manipulation</p><p class="text-lg font-dp font-bold text-'+ac+'">'+(r.aiProbability>0.5?'HIGH':r.aiProbability>0.3?'MODERATE':'LOW')+'</p><p class="text-[10px] text-fd mt-1">'+(r.aiProbability*100).toFixed(0)+'% probability</p></div>';
+  h+='<div class="text-center p-4 rounded-lg bg-'+sc+'/5 border border-'+sc+'/20"><p class="text-xs text-fd uppercase tracking-wider mb-2">Voice Similarity</p><p class="text-lg font-dp font-bold text-'+sc+'">'+r.similarityScore+'%</p><p class="text-[10px] text-fd mt-1">'+r.similarityCategory+'</p></div>';
+  h+='<div class="text-center p-4 rounded-lg bg-'+rc+'/5 border border-'+rc+'/20"><p class="text-xs text-fd uppercase tracking-wider mb-2">Risk Level</p><p class="text-lg font-dp font-bold text-'+rc+'">'+r.riskLevel+'</p><p class="text-[10px] text-fd mt-1">Confidence: '+r.confidence+'%</p></div></div></div>';
+  /* Pipeline */
+  var pps=[{l:'Reference Voice',s:'pc',i:'fa-microphone'},{l:'Test Voice',s:'pc',i:'fa-wave-square'},{l:'Change Detection',s:r.changeDetected?'pw':'pc',i:'fa-magnifying-glass',d:r.changeDetected?'Change detected':'No significant change'},{l:'Change Type',s:r.changeDetected?'pw':'pc',i:'fa-tags',d:r.changeTypes.length?r.changeTypes.join(', '):'N/A'},{l:'AI/Synthetic Analysis',s:r.aiProbability>0.5?'pr':r.aiProbability>0.3?'pw':'pc',i:'fa-robot',d:(r.aiProbability*100).toFixed(0)+'% AI probability'},{l:'Voice Similarity',s:r.similarityScore>=55?'pc':'pr',i:'fa-fingerprint',d:r.similarityScore+'% ('+r.similarityCategory+')'},{l:'Final Risk Assessment',s:r.riskLevel==='HIGH'?'pr':r.riskLevel==='MEDIUM'?'pw':'pc',i:'fa-shield-halved',d:r.riskLevel+' risk'}];
+  h+='<div class="cd mb-6"><h3 class="font-dp font-semibold mb-6">Analysis Pipeline</h3>';
+  for(var i=0;i<pps.length;i++){var p=pps[i];h+='<div class="ps '+p.s+'"><div class="pd"><i class="fas '+p.i+'"></i></div><div><p class="font-semibold text-sm">'+(i+1)+'. '+p.l+'</p>'+(p.d?'<p class="text-xs text-fd mt-1">'+p.d+'</p>':'')+'</div></div>';}
+  h+='</div>';
+  /* Waveforms */
+  h+='<div class="grid md:grid-cols-2 gap-6 mb-6"><div class="cd"><h4 class="font-dp font-semibold text-sm text-fd uppercase tracking-wider mb-3">Reference Voice</h4><canvas id="vcResRefCv" height="80" class="w-full rounded-lg bg-bg border border-bd mb-3"></canvas><div class="flex items-center gap-3"><button class="bt bs sm" onclick="playBuf(A.refBuf)"><i class="fas fa-play"></i></button><div class="sb flex-1"><div class="sf bg-ac" style="width:100%"></div></div><span class="text-xs text-fd">Baseline</span></div></div>';
+  h+='<div class="cd"><h4 class="font-dp font-semibold text-sm text-fd uppercase tracking-wider mb-3">Test Voice</h4><canvas id="vcResTestCv" height="80" class="w-full rounded-lg bg-bg border border-bd mb-3"></canvas><div class="flex items-center gap-3"><button class="bt bs sm" onclick="playBuf(A.testBuf)"><i class="fas fa-play"></i></button><div class="sb flex-1"><div class="sf" id="vcResBar" style="width:0%;background:'+(r.similarityScore>=80?'#00e89d':r.similarityScore>=55?'#ff6b35':'#ff3547')+'"></div></div><span class="text-xs font-semibold" id="vcResPct">--</span></div></div></div>';
+  /* Charts */
+  h+='<div class="cd mb-6"><h3 class="font-dp font-semibold mb-4">Feature Comparison</h3><div class="grid md:grid-cols-2 gap-6"><div><canvas id="vcBarCh" height="250"></canvas></div><div><canvas id="vcRadCh" height="250"></canvas></div></div></div>';
+  /* Metrics */
+  var mets=[{l:'Pitch Difference',v:r.metrics.pitchDiff,s:r.metrics.pitchPct,i:'fa-music'},{l:'Spectral Centroid Diff',v:r.metrics.centroidDiff,s:r.metrics.centroidPct,i:'fa-wave-square'},{l:'Spectral Bandwidth Diff',v:r.metrics.bwDiff,s:r.metrics.bwPct,i:'fa-chart-area'},{l:'Spectral Flux Diff',v:r.metrics.fluxDiff,s:r.metrics.fluxPct,i:'fa-bolt'},{l:'Spectral Flatness Diff',v:r.metrics.flatDiff,s:r.metrics.flatPct,i:'fa-layer-group'},{l:'Embedding Similarity',v:r.similarityScore+'%',s:r.similarityCategory,i:'fa-fingerprint'}];
+  h+='<div class="cd mb-6"><h3 class="font-dp font-semibold mb-4">Detailed Metrics</h3><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">';
+  for(var j=0;j<mets.length;j++){var m=mets[j];h+='<div class="p-3 rounded-lg bg-bg border border-bd"><div class="flex items-center gap-2 mb-1"><i class="fas '+m.i+' text-ac text-xs"></i><span class="text-xs text-fd">'+m.l+'</span></div><p class="font-dp font-bold text-lg">'+m.v+'</p><p class="text-[10px] text-mt">'+m.s+'</p></div>';}
+  h+='</div></div>';
+  /* Change types */
+  if(r.changeTypes.length>0){
+    h+='<div class="cd mb-6"><h3 class="font-dp font-semibold mb-4">Detected Change Characteristics</h3><div class="grid sm:grid-cols-2 gap-2">';
+    var allT=['PITCH MODIFICATION','FORMANT MODIFICATION','SPECTRAL MODIFICATION','TIMBRE MODIFICATION','VOICE EFFECT / MODULATION','POSSIBLE AI SYNTHESIS','POSSIBLE VOICE CLONING','UNKNOWN MODIFICATION'];
+    var show=r.changeTypes.slice();if(r.aiProbability>0.5&&show.indexOf('POSSIBLE AI SYNTHESIS')<0)show.push('POSSIBLE AI SYNTHESIS');
+    for(var k=0;k<allT.length;k++){var t=allT[k],det=show.indexOf(t)>=0,dl=r.changeTypeDetails[t];h+='<div class="ci '+(det?'cy':'cn')+'"><i class="fas '+(det?'fa-circle-check':'fa-circle-xmark')+'"></i><span>'+t+'</span>'+(dl?'<span class="text-[10px] text-fd ml-auto">'+dl.detail+'</span>':'')+'</div>';}
+    h+='<div class="col-span-full mt-4 pt-4 border-t border-bd"><p class="text-xs font-semibold text-fd uppercase tracking-wider mb-2">AI/Synthetic Indicators</p>';
+    var aiks=Object.keys(r.aiIndicators);for(var ai=0;ai<aiks.length;ai++){var ak=aiks[ai],av=r.aiIndicators[ak];h+='<div class="ci '+(av?'cy':'cn')+'"><i class="fas '+(av?'fa-circle-check':'fa-circle-xmark')+'"></i><span class="text-xs">'+ak+'</span></div>';}
+    h+='</div></div></div>';
+  }
+  /* Interpretation */
+  h+='<div class="cd mb-6"><div class="flex items-start gap-3"><div class="w-8 h-8 rounded-lg bg-in/20 flex items-center justify-center mt-0.5"><i class="fas fa-lightbulb text-in text-sm"></i></div><div><h4 class="font-dp font-semibold mb-1">Interpretation</h4><p class="text-sm text-fd leading-relaxed">'+r.interpretation+'</p></div></div></div>';
+  /* Disclaimer */
+  h+='<div class="cd mb-6 border-wn/20 bg-wn/5"><div class="flex items-start gap-3"><i class="fas fa-triangle-exclamation text-wn mt-0.5"></i><p class="text-xs text-fd leading-relaxed">VoiceShield AI provides AI-assisted voice analysis. Voice-change detection and similarity scores are not definitive proof of speaker identity, manipulation, or synthetic generation. Results should be validated using appropriate forensic methods.</p></div></div>';
+  /* Actions — includes Download Report */
+  h+='<div class="flex flex-wrap gap-3"><button class="bt bs" onclick="vcGo(1)"><i class="fas fa-rotate-left"></i> New Analysis</button><button class="bt bp" onclick="saveVCResult()"><i class="fas fa-floppy-disk"></i> Save to History</button><button class="bt bi" onclick="downloadReport()"><i class="fas fa-file-arrow-down"></i> Download Report</button></div>';
+  $('vc4').innerHTML=h;
+  setTimeout(function(){
+    drawWave($('vcResRefCv'),A.refBuf,'#00e89d');
+    drawWave($('vcResTestCv'),A.testBuf,r.similarityScore>=55?'#00e89d':'#ff6b35');
+    var bar=$('vcResBar'),pct=$('vcResPct');if(bar)bar.style.width=r.similarityScore+'%';if(pct)pct.textContent=r.similarityScore+'%';
+    buildVCCharts(r);
+  },150);
+}
+
+/* ================================================================
+   DOWNLOAD REPORT — Generates a standalone HTML file
+   ================================================================ */
+function downloadReport(){
+  var r=A.vcResult;if(!r){toast('No analysis to download','err');return;}
+  var dt=new Date(r.createdAt).toLocaleString();
+  var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>VoiceShield AI Report</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f8f9fa;color:#1a1a2e;padding:40px;max-width:800px;margin:0 auto}.header{background:linear-gradient(135deg,#0a1628,#162a3e);color:#fff;padding:32px;border-radius:12px;margin-bottom:24px}.header h1{font-size:24px;margin-bottom:4px}.header p{font-size:13px;opacity:.7}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}.metric{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:16px;text-align:center}.metric .label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#666;margin-bottom:6px}.metric .value{font-size:22px;font-weight:700}.metric .sub{font-size:11px;color:#888;margin-top:4px}.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:20px;margin-bottom:16px}.card h3{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #eee}.pipeline{display:flex;flex-direction:column;gap:12px}.pipe-step{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:6px;background:#f8f9fa}.pipe-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}.check-yes{color:#00c853}.check-no{color:#bbb}.metrics-table{width:100%;border-collapse:collapse;font-size:13px}.metrics-table th{text-align:left;padding:8px;border-bottom:2px solid #eee;font-size:11px;text-transform:uppercase;color:#666}.metrics-table td{padding:8px;border-bottom:1px solid #f0f0f0}.change-item{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.interpretation{font-size:14px;line-height:1.7;color:#444}.disclaimer{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:14px;font-size:12px;color:#666}.footer{margin-top:24px;text-align:center;font-size:11px;color:#999}</style></head><body>';
+  html+='<div class="header"><h1>VoiceShield AI — Voice Analysis Report</h1><p>Generated: '+dt+' | Model: '+r.modelName+' v'+r.modelVersion+'</p></div>';
+  var cc=r.changeDetected?'#e65100':'#2e7d32',ac2=r.aiProbability>0.5?'#c62828':r.aiProbability>0.3?'#e65100':'#2e7d32';
+  var sc2=r.similarityScore>=80?'#2e7d32':r.similarityScore>=55?'#e65100':'#c62828';
+  var rc2=r.riskLevel==='HIGH'?'#c62828':r.riskLevel==='MEDIUM'?'#e65100':'#2e7d32';
+  html+='<div class="grid">';
+  html+='<div class="metric"><div class="label">Voice Change</div><div class="value" style="color:'+cc2+'">'+(r.changeDetected?'DETECTED':'NONE')+'</div><div class="sub">'+(r.changeTypes.slice(0,2).join(', ')||'—')+'</div></div>';
+  html+='<div class="metric"><div class="label">AI Manipulation</div><div class="value" style="color:'+ac2+'">'+(r.aiProbability>0.5?'HIGH':r.aiProbability>0.3?'MODERATE':'LOW')+'</div><div class="sub">'+(r.aiProbability*100).toFixed(0)+'% probability</div></div>';
+  html+='<div class="metric"><div class="label">Voice Similarity</div><div class="value" style="color:'+sc2+'">'+r.similarityScore+'%</div><div class="sub">'+r.similarityCategory+'</div></div>';
+  html+='<div class="metric"><div class="label">Risk Level</div><div class="value" style="color:'+rc2+'">'+r.riskLevel+'</div><div class="sub">Confidence: '+r.confidence+'%</div></div>';
+  html+='</div>';
+  /* Pipeline */
+  var pps=[{l:'Reference Voice',ok:true},{l:'Test Voice',ok:true},{l:'Change Detection',ok:true,d:r.changeDetected?'Change detected':'No significant change'},{l:'Change Type',ok:true,d:r.changeTypes.join(', ')||'N/A'},{l:'AI/Synthetic Analysis',ok:true,d:(r.aiProbability*100).toFixed(0)+'% AI probability'},{l:'Voice Similarity',ok:true,d:r.similarityScore+'% ('+r.similarityCategory+')'},{l:'Final Risk Assessment',ok:true,d:r.riskLevel+' risk'}];
+  html+='<div class="card"><h3>Analysis Pipeline</h3><div class="pipeline">';
+  for(var i=0;i<pps.length;i++){var p=pps[i];html+='<div class="pipe-step"><div class="pipe-dot" style="background:'+sc2+';color:#fff">'+(i+1)+'</div><div><strong style="font-size:13px">'+p.l+'</strong>'+(p.d?'<br><span style="font-size:12px;color:#666">'+p.d+'</span>':'')+'</div></div>';}
+  html+='</div></div>';
+  /* Metrics table */
+  var mets=[['Pitch Difference',r.metrics.pitchDiff,r.metrics.pitchPct],['ZCR Difference',r.metrics.zcrDiff,r.metrics.zcrPct],['Spectral Centroid',r.metrics.centroidDiff,r.metrics.centroidPct],['Spectral Bandwidth',r.metrics.bwDiff,r.metrics.bwPct],['Spectral Rolloff',r.metrics.rolloffDiff,r.metrics.rolloffPct],['Spectral Flux',r.metrics.fluxDiff,r.metrics.fluxPct],['Spectral Flatness',r.metrics.flatDiff,r.metrics.flatPct],['RMS Difference',r.metrics.rmsDiff,r.metrics.rmsPct]];
+  html+='<div class="card"><h3>Detailed Metrics</h3><table class="metrics-table"><thead><tr><th>Feature</th><th>Absolute Difference</th><th>Relative Difference</th></tr></thead><tbody>';
+  for(var j=0;j<mets.length;j++)html+='<tr><td>'+mets[j][0]+'</td><td>'+mets[j][1]+'</td><td>'+mets[j][2]+'</td></tr>';
+  html+='</tbody></table></div>';
+  /* Change types */
+  if(r.changeTypes.length>0){
+    html+='<div class="card"><h3>Detected Change Characteristics</h3>';
+    var allT2=['PITCH MODIFICATION','FORMANT MODIFICATION','SPECTRAL MODIFICATION','TIMBRE MODIFICATION','VOICE EFFECT / MODULATION','POSSIBLE AI SYNTHESIS','POSSIBLE VOICE CLONING','UNKNOWN MODIFICATION'];
+    var show2=r.changeTypes.slice();if(r.aiProbability>0.5&&show2.indexOf('POSSIBLE AI SYNTHESIS')<0)show2.push('POSSIBLE AI SYNTHESIS');
+    for(var k=0;k<allT2.length;k++){var t2=allT2[k],det2=show2.indexOf(t2)>=0;html+='<div class="change-item"><span class="'+(det2?'check-yes':'check-no')+'">&#'+(det2?'10003':'10007')+';</span> '+t2+'</div>';}
+    html+='<h3 style="margin-top:16px">AI/Synthetic Indicators</h3>';
+    var aiks2=Object.keys(r.aiIndicators);for(var ai2=0;ai2<aiks2.length;ai2++){var ak2=aiks2[ai2],av2=r.aiIndicators[ak2];html+='<div class="change-item"><span class="'+(av2?'check-yes':'check-no')+'">&#'+(av2?'10003':'10007')+';</span> '+ak2+'</div>';}
+    html+='</div>';
+  }
+  /* Interpretation */
+  html+='<div class="card"><h3>Interpretation</h3><p class="interpretation">'+r.interpretation+'</p></div>';
+  /* Disclaimer */
+  html+='<div class="disclaimer"><strong>Disclaimer:</strong> VoiceShield AI provides AI-assisted voice analysis. Voice-change detection and similarity scores are not definitive proof of speaker identity, manipulation, or synthetic generation. Results should be validated using appropriate forensic methods.</div>';
+  html+='<div class="footer">VoiceShield AI Report | Reference: '+r.refFN+' | Test: '+r.testFN+' | '+dt+'</div>';
+  html+='</body></html>';
+  var blob=new Blob([html],{type:'text/html'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='VoiceShield_Report_'+new Date().toISOString().slice(0,10)+'.html';
+  a.click();toast('Report downloaded','ok');
+}
+
+function buildVCCharts(r){
+  if(A.charts.vcBar)A.charts.vcBar.destroy();if(A.charts.vcRad)A.charts.vcRad.destroy();
+  var rf=r.refF,tf=r.testF;
+  var labels=['Pitch','ZCR','Centroid','BW','Rolloff','Flux','Flatness','RMS'];
+  var rv=[rf.pitch,rf.zcr*1000,rf.spectralCentroid,rf.spectralBandwidth,rf.spectralRolloff,rf.spectralFlux,rf.spectralFlatness*100,rf.rms*100];
+  var tv=[tf.pitch,tf.zcr*1000,tf.spectralCentroid,tf.spectralBandwidth,tf.spectralRolloff,tf.spectralFlux,tf.spectralFlatness*100,tf.rms*100];
+  A.charts.vcBar=new Chart($('vcBarCh'),{type:'bar',data:{labels:labels,datasets:[{label:'Reference',data:rv,backgroundColor:'rgba(0,232,157,0.6)',borderColor:'#00e89d',borderWidth:1},{label:'Test',data:tv,backgroundColor:'rgba(0,184,212,0.6)',borderColor:'#00b8d4',borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8aa898',font:{size:11}}}},scales:{x:{ticks:{color:'#4a6b5a',font:{size:10}},grid:{color:'#1a3025'}},y:{ticks:{color:'#4a6b5a',font:{size:10}},grid:{color:'#1a3025'}}}}});
+  var dp=[r.metrics.pitchPct,r.metrics.zcrPct,r.metrics.centroidPct,r.metrics.bwPct,r.metrics.rolloffPct,r.metrics.fluxPct,r.metrics.flatPct,r.metrics.rmsPct].map(function(v){return Math.min(100,parseFloat(v));});
+  A.charts.vcRad=new Chart($('vcRadCh'),{type:'radar',data:{labels:labels,datasets:[{label:'Difference %',data:dp,backgroundColor:'rgba(255,107,53,0.15)',borderColor:'#ff6b35',borderWidth:2,pointBackgroundColor:'#ff6b35'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8aa898',font:{size:11}}}},scales:{r:{angleLines:{color:'#1a3025'},grid:{color:'#1a3025'},pointLabels:{color:'#8aa898',font:{size:10}},ticks:{color:'#4a6b5a',backdropColor:'transparent',font:{size:9}},suggestedMin:0,suggestedMax:100}}}});
+}
+
+/* ================================================================
+   SAVE / HISTORY
+   ================================================================ */
+function saveVCResult(){
+  if(!A.vcResult)return;var r=A.vcResult;
+  A.hist.unshift({id:Date.now(),user_id:A.user.email,reference_filename:r.refFN,test_filename:r.testFN,voice_change_detected:r.changeDetected,change_types:r.changeTypes.join(', '),ai_probability:r.aiProbability,similarity_score:r.similarityScore,similarity_category:r.similarityCategory,confidence:r.confidence,risk_level:r.riskLevel,model_name:r.modelName,model_version:r.modelVersion,created_at:r.createdAt});
+  if(A.hist.length>100)A.hist.pop();localStorage.setItem('vsh_hist',JSON.stringify(A.hist));refreshDash();toast('Result saved to history','ok');
+}
+function loadHist(){try{A.hist=JSON.parse(localStorage.getItem('vsh_hist')||'[]');}catch(e){A.hist=[];}}
+function clearHist(){A.hist=[];localStorage.removeItem('vsh_hist');renderHist();refreshDash();toast('History cleared','in');}
+function renderHist(){
+  var tb=$('histBody');if(!A.hist.length){tb.innerHTML='<tr><td colspan="8" class="p-8 text-center text-fd">No history yet.</td></tr>';return;}
+  tb.innerHTML=A.hist.map(function(h){
+    var dt=new Date(h.created_at).toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    var cb=h.voice_change_detected?'<span class="bg gw">Detected</span>':'<span class="bg go">None</span>';
+    var rc=h.risk_level==='HIGH'?'rh':h.risk_level==='MEDIUM'?'rm':'rl';
+    return'<tr class="tr border-b border-bd"><td class="p-4 text-xs text-fd whitespace-nowrap">'+dt+'</td><td class="p-4 text-xs truncate max-w-[100px]">'+h.reference_filename+'</td><td class="p-4 text-xs truncate max-w-[100px]">'+h.test_filename+'</td><td class="p-4">'+cb+'</td><td class="p-4 text-xs">'+(h.ai_probability*100).toFixed(0)+'%</td><td class="p-4 font-semibold text-sm">'+h.similarity_score+'%</td><td class="p-4 font-semibold text-sm '+rc+'">'+h.risk_level+'</td><td class="p-4"><button class="bt bs sm" onclick="delHist('+h.id+')"><i class="fas fa-trash text-xs"></i></button></td></tr>';
+  }).join('');
+}
+function delHist(id){A.hist=A.hist.filter(function(h){return h.id!==id;});localStorage.setItem('vsh_hist',JSON.stringify(A.hist));renderHist();refreshDash();}
+function refreshDash(){
+  $('dTotal').textContent=A.hist.length;
+  $('dChanges').textContent=A.hist.filter(function(h){return h.voice_change_detected;}).length;
+  $('dAI').textContent=A.hist.filter(function(h){return h.ai_probability>0.5;}).length;
+  $('dAvg').textContent=A.hist.length?(A.hist.reduce(function(s,h){return s+h.similarity_score;},0)/A.hist.length).toFixed(0)+'%':'--';
+  var rt=$('dashRecent'),rec=A.hist.slice(0,5);
+  if(!rec.length){rt.innerHTML='<tr><td colspan="5" class="p-8 text-center text-fd">No analyses yet.</td></tr>';return;}
+  rt.innerHTML=rec.map(function(h){var cb=h.voice_change_detected?'<span class="bg gw">Detected</span>':'<span class="bg go">None</span>';var rc=h.risk_level==='HIGH'?'rh':h.risk_level==='MEDIUM'?'rm':'rl';return'<tr class="tr border-b border-bd"><td class="p-4 text-xs truncate max-w-[100px]">'+h.reference_filename+'</td><td class="p-4 text-xs truncate max-w-[100px]">'+h.test_filename+'</td><td class="p-4">'+cb+'</td><td class="p-4 font-semibold text-sm">'+h.similarity_score+'%</td><td class="p-4 font-semibold text-sm '+rc+'">'+h.risk_level+'</td></tr>';}).join('');
+}
+
+/* ================================================================
+   MODULATOR
+   ================================================================ */
+function buildModUI(){
+  var sliders=[{id:'modPitch',label:'Pitch Shift',min:-12,max:12,val:0,unit:' st'},{id:'modGain',label:'Gain',min:0,max:200,val:100,unit:'x',div:100},{id:'modDist',label:'Distortion',min:0,max:100,val:0,unit:'%'},{id:'modFilt',label:'Filter Freq',min:100,max:20000,val:20000,unit:' Hz'},{id:'modDelay',label:'Delay Time',min:0,max:500,val:0,unit:' ms'},{id:'modFb',label:'Delay Feedback',min:0,max:90,val:0,unit:'%',div:100}];
+  var sh='';for(var i=0;i<sliders.length;i++){var s=sliders[i];sh+='<div class="mb-5"><label class="flex justify-between text-xs text-fd mb-2"><span>'+s.label+'</span><span id="'+s.id+'Val">'+(s.div?(s.val/s.div).toFixed(1):s.val)+s.unit+'</span></label><input type="range" min="'+s.min+'" max="'+s.max+'" value="'+s.val+'" class="w-full accent-accent" id="'+s.id+'" oninput="updateModSliders()"></div>';}
+  $('modSliders').innerHTML=sh;
+  var presets={Normal:[0,100,0,20000,0,0],'Deep Voice':[-5,120,5,8000,0,0],'High Pitch':[7,90,0,12000,0,0],Robot:[0,100,60,3000,30,40],Echo:[0,80,0,20000,200,50],Radio:[0,100,20,2500,0,0],Whisper:[2,150,0,4000,50,20],Demon:[-8,130,40,2000,80,60]};
+  var ph='';var pkn=Object.keys(presets);for(var j=0;j<pkn.length;j++)ph+='<button class="bt bs sm justify-center" onclick="applyPreset(\''+pkn[j]+'\')">'+pkn[j]+'</button>';
+  $('presetBtns').innerHTML=ph;$('presetBtns').dataset.presets=JSON.stringify(presets);
+}
+function updateModSliders(){
+  $('modPitchVal').textContent=$('modPitch').value+' st';$('modGainVal').textContent=(parseInt($('modGain').value)/100).toFixed(1)+'x';$('modDistVal').textContent=$('modDist').value+'%';$('modFiltVal').textContent=$('modFilt').value+' Hz';$('modDelayVal').textContent=$('modDelay').value+' ms';$('modFbVal').textContent=(parseInt($('modFb').value)/100).toFixed(2);
+  if(A.modNodes){A.modNodes.gain.gain.value=parseInt($('modGain').value)/100;A.modNodes.filter.frequency.value=parseInt($('modFilt').value);var d=parseInt($('modDist').value),k=d*4,s=44100,cur=new Float32Array(s);for(var i=0;i<s;i++){var x=(i*2)/s-1;cur[i]=((3+k)*x*20*(Math.PI/180))/(Math.PI+k*Math.abs(x));}A.modNodes.dist.curve=cur;A.modNodes.dist.oversample='4x';A.modNodes.delay.delayTime.value=parseInt($('modDelay').value)/1000;A.modNodes.feedback.gain.value=parseInt($('modFb').value)/100;}
+}
+function applyPreset(name){var p=JSON.parse($('presetBtns').dataset.presets);if(!p[name])return;var v=p[name];$('modPitch').value=v[0];$('modGain').value=v[1];$('modDist').value=v[2];$('modFilt').value=v[3];$('modDelay').value=v[4];$('modFb').value=v[5];updateModSliders();toast('Preset: '+name,'in');}
+function resetMod(){applyPreset('Normal');}
+
+async function toggleMod(){
+  if(A.modOn){A.modOn=false;if(A.modAnimId)cancelAnimationFrame(A.modAnimId);if(A.modStream){A.modStream.getTracks().forEach(function(t){t.stop();});A.modStream=null;}if(A.modCtx)A.modCtx.close();A.modCtx=null;A.modNodes=null;$('modBtn').innerHTML='<i class="fas fa-microphone"></i> Start Modulation';$('modBtn').className='bt bp';drawIdle($('modCv'),'#1a3025');return;}
+  try{var stream=await getMicStream();if(!stream)return;
+  A.modCtx=new AudioContext();var src=A.modCtx.createMediaStreamSource(stream);var filt=A.modCtx.createBiquadFilter();filt.type='lowpass';var dist=A.modCtx.createWaveShaper();var gain=A.modCtx.createGain();var delay=A.modCtx.createDelay(1);var feedback=A.modCtx.createGain();var analyser=A.modCtx.createAnalyser();analyser.fftSize=2048;
+  src.connect(filt);filt.connect(dist);dist.connect(gain);gain.connect(analyser);gain.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(analyser);analyser.connect(A.modCtx.destination);
+  A.modNodes={gain:gain,filter:filt,dist:dist,delay:delay,feedback:feedback,analyser:analyser};updateModSliders();A.modOn=true;A.modStream=stream;
+  $('modBtn').innerHTML='<i class="fas fa-stop"></i> Stop Modulation';$('modBtn').className='bt bd';
+  var cv=$('modCv');
+  function frame(){if(!A.modOn)return;var c=cv.getContext('2d'),w=cv.width=cv.offsetWidth*2,h=cv.height=400;var buf=new Uint8Array(A.modNodes.analyser.frequencyBinCount);A.modNodes.analyser.getByteTimeDomainData(buf);c.fillStyle='#060a08';c.fillRect(0,0,w,h);c.strokeStyle='#1a3025';c.lineWidth=1;c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();c.strokeStyle='#00e89d';c.lineWidth=2;c.shadowColor='#00e89d';c.shadowBlur=8;c.beginPath();var sl=w/buf.length;for(var i=0;i<buf.length;i++){var y=buf[i]/128*h/2;i===0?c.moveTo(0,y):c.lineTo(i*sl,y);}c.stroke();c.shadowBlur=0;A.modAnimId=requestAnimationFrame(frame);}
+  frame();toast('Voice modulation started','ok');
+  }catch(e){toast('Microphone error: '+e.message,'err');}
+}
+
+/* ================================================================
+   RECORDING PAGE
+   ================================================================ */
+var recTimerInt=null,recStartT=0;
+
+async function toggleRec(){
+  if(A.isRec){A.isRec=false;if(A.recMR)A.recMR.stop();$('recBtn').innerHTML='<i class="fas fa-circle"></i> Record';$('recBtn').classList.remove('ar');$('recStatus').textContent='Processing...';if(recTimerInt)clearInterval(recTimerInt);return;}
+  try{var stream=await getMicStream();if(!stream)return;
+  A.recChunks=[];A.recMR=new MediaRecorder(stream);
+  A.recMR.ondataavailable=function(e){if(e.data.size>0)A.recChunks.push(e.data);};
+  A.recMR.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});var blob=new Blob(A.recChunks,{type:'audio/webm'});A.recBlob=blob;
+    fileToBuf(blob).then(function(buf){A.recBuf=buf;drawWave($('recCv'),buf,'#00b8d4');$('recPlay').disabled=false;$('recDl').disabled=false;$('recToRef').disabled=false;$('recToTest').disabled=false;$('recStatus').textContent='Recording saved';$('recDur').textContent=buf.duration.toFixed(2)+'s';toast('Recording saved','ok');}).catch(function(){$('recStatus').textContent='Error processing';});};
+  A.recMR.start();A.isRec=true;recStartT=Date.now();$('recBtn').innerHTML='<i class="fas fa-stop"></i> Stop';$('recBtn').classList.add('ar');$('recStatus').textContent='Recording...';$('recSR').textContent='48000 Hz';$('recCh').textContent='1 (Mono)';
+  recTimerInt=setInterval(function(){var e=(Date.now()-recStartT)/1000;$('recTimer').textContent=String(Math.floor(e/60)).padStart(2,'0')+':'+String(Math.floor(e%60)).padStart(2,'0');},200);
+  animRecCanvas($('recCv'),'#00b8d4',function(){return A.isRec;});
+  }catch(e){toast('Microphone error: '+e.message,'err');}
+}
+
+function dlRec(){if(!A.recBlob)return;var a=document.createElement('a');a.href=URL.createObjectURL(A.recBlob);a.download='voiceshield_'+Date.now()+'.webm';a.click();toast('Download started','ok');}
+
+function sendRec(which){
+  if(!A.recBuf)return;
+  if(which==='ref'){A.refBuf=A.recBuf;A.refBlob=A.recBlob;A.refName='recorded_ref.webm';goPage('voiceChange');A.vcStep=1;renderVCStep();setTimeout(function(){drawWave($('vcRefCv'),A.refBuf);$('vcRefDur').textContent='Duration: '+A.refBuf.duration.toFixed(2)+'s';$('vcRefPlayBtn').disabled=false;$('vcRefNext').disabled=false;$('vcRefSt').textContent='Loaded from recording';},100);}
+  else{A.testBuf=A.recBuf;A.testBlob=A.recBlob;A.testName='recorded_test.webm';goPage('voiceChange');A.vcStep=2;renderVCStep();setTimeout(function(){drawWave($('vcTestCv'),A.testBuf,'#00b8d4');$('vcTestDur').textContent='Duration: '+A.testBuf.duration.toFixed(2)+'s';$('vcTestPlayBtn').disabled=false;$('vcTestNext').disabled=false;$('vcTestSt').textContent='Loaded from recording';},100);}
+  toast('Loaded as '+which+' voice','ok');
+}
+
+/* ================================================================
+   UPLOAD
+   ================================================================ */
+function handleUpDrop(e){if(e.dataTransfer.files[0])handleUpFile(e.dataTransfer.files[0]);}
+function handleUpFile(file){
+  if(!file)return;fileToBuf(file).then(function(buf){A.upBuf=buf;A.upBlob=file;A.upName=file.name;$('upInfo').style.display='';$('upName').textContent=file.name;$('upDet').textContent=(file.size/1024/1024).toFixed(2)+' MB — '+buf.duration.toFixed(2)+'s — '+buf.sampleRate+' Hz';$('upToRef').disabled=false;$('upToTest').disabled=false;setTimeout(function(){drawWave($('upCv'),buf,'#00b8d4');},100);toast('Audio file loaded','ok');}).catch(function(){toast('Failed to decode audio','err');});
+}
+
+function sendUp(which){
+  if(!A.upBuf)return;
+  if(which==='ref'){A.refBuf=A.upBuf;A.refBlob=A.upBlob;A.refName=A.upName;goPage('voiceChange');A.vcStep=1;renderVCStep();setTimeout(function(){drawWave($('vcRefCv'),A.refBuf);$('vcRefDur').textContent='Duration: '+A.refBuf.duration.toFixed(2)+'s';$('vcRefPlayBtn').disabled=false;$('vcRefNext').disabled=false;$('vcRefSt').textContent='Loaded: '+A.refName;},100);}
+  else{A.testBuf=A.upBuf;A.testBlob=A.upBlob;A.testName=A.upName;goPage('voiceChange');A.vcStep=2;renderVCStep();setTimeout(function(){drawWave($('vcTestCv'),A.testBuf,'#00b8d4');$('vcTestDur').textContent='Duration: '+A.testBuf.duration.toFixed(2)+'s';$('vcTestPlayBtn').disabled=false;$('vcTestNext').disabled=false;$('vcTestSt').textContent='Loaded: '+A.testName;},100);}
+  toast('Loaded as '+which+' voice','ok');
+}
+
+/* ================================================================
+   AI DETECTION
+   ================================================================ */
+function handleAiDrop(e){if(e.dataTransfer.files[0])handleAiFile(e.dataTransfer.files[0]);}
+function handleAiFile(file){if(!file)return;fileToBuf(file).then(function(buf){A.aiBuf=buf;$('aiBtn').disabled=false;toast('Audio loaded for AI analysis','ok');}).catch(function(){toast('Failed to decode audio','err');});}
+
+function runAi(){
+  if(!A.aiBuf)return;var ft=extractFeatures(A.aiBuf);
+  var sc={fl:ft.spectralFlatness<0.005?0.8:ft.spectralFlatness<0.02?0.5:ft.spectralFlatness<0.05?0.25:0.05,fx:ft.spectralFlux<3?0.7:ft.spectralFlux<10?0.4:ft.spectralFlux<20?0.2:0.05,zc:ft.zcr<0.015?0.6:ft.zcr<0.04?0.3:0.05,hr:ft.spectralFlatness<0.01&&ft.spectralFlux<10?0.6:0.1,sn:ft.rms>0&&ft.rms<0.005?0.4:ft.rms<0.02?0.2:0.05,ce:(ft.spectralCentroid<400||ft.spectralCentroid>7000)?0.35:0.05};
+  var wt={fl:0.2,fx:0.25,zc:0.15,hr:0.15,sn:0.1,ce:0.15};var p=0;for(var k in wt)p+=sc[k]*wt[k];
+  p=Math.min(0.95,Math.max(0.03,p));var cls=p>0.7?'Likely AI-Generated':p>0.4?'Possibly Synthetic':p>0.2?'Uncertain':'Likely Human';
+  var conf=Math.min(95,Math.max(40,60+ft.duration*3));var col=p>0.5?'dn':p>0.3?'wn':'ac';
+  $('aiProb').textContent=(p*100).toFixed(0)+'%';$('aiProb').className='text-3xl font-dp font-bold text-'+col;
+  $('aiClass').textContent=cls;$('aiClass').className='text-lg font-dp font-semibold text-'+col;
+  $('aiConf').textContent=conf+'%';
+  var aiks=Object.keys({fl:sc.fl>0.3,fx:sc.fx>0.3,zc:sc.zc>0.3,hr:sc.hr>0.3,sn:sc.sn>0.2,ce:sc.ce>0.2});
+  var labels={'Spectral flatness anomaly':sc.fl>0.3,'Low spectral flux (overly smooth)':sc.fx>0.3,'Unusual ZCR pattern':sc.zc>0.3,'Abnormal harmonic structure':sc.hr>0.3,'Unusual signal-to-noise ratio':sc.sn>0.2,'Spectral centroid out of expected range':sc.ce>0.2};
+  var h='';var lks=Object.keys(labels);for(var i=0;i<lks.length;i++){var lk=lks[i],lv=labels[lk];h+='<div class="ci '+(lv?'cy':'cn')+'"><i class="fas '+(lv?'fa-circle-check':'fa-circle-xmark')+'"></i><span class="text-xs">'+lk+'</span></div>';}
+  $('aiIndics').innerHTML=h;$('aiResults').style.display='';toast('AI analysis complete','ok');
+}
+
+/* ================================================================
+   REPORTS PAGE
+   ================================================================ */
+function buildReports(){
+  ['rpSim','rpRisk','rpAi','rpChg'].forEach(function(k){if(A.charts[k])A.charts[k].destroy();});
+  var h=A.hist;var bins=[0,0,0,0];h.forEach(function(x){if(x.similarity_score>=80)bins[0]++;else if(x.similarity_score>=55)bins[1]++;else if(x.similarity_score>=30)bins[2]++;else bins[3]++;});
+  A.charts.rpSim=new Chart($('rpSim'),{type:'bar',data:{labels:['High (80-100)','Moderate (55-79)','Low (30-54)','Very Low (0-29)'],datasets:[{label:'Count',data:bins,backgroundColor:['rgba(0,232,157,0.6)','rgba(0,184,212,0.6)','rgba(255,107,53,0.6)','rgba(255,53,71,0.6)'],borderColor:['#00e89d','#00b8d4','#ff6b35','#ff3547'],borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#4a6b5a'},grid:{color:'#1a3025'}},y:{ticks:{color:'#4a6b5a',stepSize:1},grid:{color:'#1a3025'}}}}});
+  var risks={LOW:0,MEDIUM:0,HIGH:0};h.forEach(function(x){risks[x.risk_level]=(risks[x.risk_level]||0)+1;});
+  A.charts.rpRisk=new Chart($('rpRisk'),{type:'doughnut',data:{labels:Object.keys(risks),datasets:[{data:Object.values(risks),backgroundColor:['rgba(0,232,157,0.7)','rgba(255,107,53,0.7)','rgba(255,53,71,0.7)'],borderColor:['#00e89d','#ff6b35','#ff3547'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8aa898'}}}}});
+  var last=h.slice(0,20).reverse();
+  A.charts.rpAi=new Chart($('rpAi'),{type:'line',data:{labels:last.map(function(_,i){return '#'+(i+1);}),datasets:[{label:'AI Probability %',data:last.map(function(x){return(x.ai_probability*100).toFixed(1);}),borderColor:'#ff3547',backgroundColor:'rgba(255,53,71,0.1)',fill:true,tension:0.3,pointBackgroundColor:'#ff3547'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#8aa898'}}},scales:{x:{ticks:{color:'#4a6b5a'},grid:{color:'#1a3025'}},y:{min:0,max:100,ticks:{color:'#4a6b5a'},grid:{color:'#1a3025'}}}}});
+  var ctCount={};h.forEach(function(x){x.change_types.split(', ').forEach(function(t){ctCount[t]=(ctCount[t]||0)+1;});});
+  var ctL=Object.keys(ctCount),ctV=Object.values(ctCount);var ctC=ctL.map(function(_,i){return'hsl('+(i*50+150)+',70%,50%)';});
+  A.charts.rpChg=new Chart($('rpChg'),{type:'bar',data:{labels:ctL.length?ctL:['No data'],datasets:[{label:'Count',data:ctV.length?ctV:[0],backgroundColor:ctC.length?ctC.map(function(c){return c.replace(')',',0.6)').replace('hsl','hsla');}):['#1a3025'],borderColor:ctC.length?ctC:['#1a3025'],borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#4a6b5a',stepSize:1},grid:{color:'#1a3025'}},y:{ticks:{color:'#8aa898',font:{size:10}},grid:{color:'#1a3025'}}}}});
+}
+
+/* ================================================================
+   STOP ALL
+   ================================================================ */
+function stopAll(){
+  if(A.vcRecR){A.vcRecR=false;if(A.vcMR_R)A.vcMR_R.stop();}
+  if(A.vcRecT){A.vcRecT=false;if(A.vcMR_T)A.vcMR_T.stop();}
+  if(A.isRec){A.isRec=false;if(A.recMR)A.recMR.stop();if(recTimerInt)clearInterval(recTimerInt);}
+  if(A.modOn){A.modOn=false;if(A.modAnimId)cancelAnimationFrame(A.modAnimId);if(A.modStream){A.modStream.getTracks().forEach(function(t){t.stop();});A.modStream=null;}if(A.modCtx)A.modCtx.close();A.modCtx=null;}
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+document.addEventListener('DOMContentLoaded',function(){
+  $('authPage').style.display='';$('appWrap').classList.add('hidden');
+});
+</script>
+</body>
+</html>
